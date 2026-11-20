@@ -42,6 +42,8 @@ export interface CaseStudy {
   settlementAsset?: string
   tone: 'blue' | 'lime' | 'dark' | 'white'
   heroImage?: string
+  /** 1200×630 JPG used for link previews (Open Graph / X cards) */
+  ogImage?: string
   logoImage?: string
   client: string
   timeline?: string
@@ -365,6 +367,7 @@ export const services: Service[] = [
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'gpux402',
+    ogImage: '/images/og/gpux402.jpg',
     number: '01',
     label: 'CASE STUDY',
     title: 'GPU402',
@@ -679,6 +682,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'civitas',
+    ogImage: '/images/og/civitas.jpg',
     number: '02',
     label: 'CASE STUDY',
     title: 'Civitas',
@@ -939,6 +943,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'chainpot',
+    ogImage: '/images/og/chainpot.jpg',
     number: '03',
     label: 'CASE STUDY',
     title: 'ChainPot',
@@ -1189,6 +1194,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'divergence-router',
+    ogImage: '/images/og/divergence-router.jpg',
     number: '04',
     label: 'CASE STUDY',
     title: 'Divergence Router',
@@ -1429,6 +1435,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'core-nexus',
+    ogImage: '/images/og/core-nexus.jpg',
     number: '05',
     label: 'ECOSYSTEM & HACKATHON',
     title: 'Core Nexus',
