@@ -16,6 +16,7 @@ import {
   Menu,
   Mic,
   Radio,
+  Server,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -150,15 +151,21 @@ const navMenus: Record<
         items: [
           {
             title: 'All Case Studies',
-            tag: '04 flagship dossiers',
+            tag: '05 flagship dossiers',
             href: '/work',
             icon: Layers,
           },
         ],
       },
       {
-        kicker: 'Zero-Knowledge/',
+        kicker: 'AI × Compute & ZK/',
         items: [
+          {
+            title: 'GPU402',
+            tag: 'x402 GPUs on Bittensor',
+            href: '/work/gpux402',
+            icon: Server,
+          },
           {
             title: 'Civitas',
             tag: 'ZK payroll on Solana',
