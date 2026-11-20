@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Check, Copy, ExternalLink, GitBranch, Search, X } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, ExternalLink, FileText, GitBranch, Search, X } from 'lucide-react'
 import { portfolioCategories, portfolioProjects, trophies, type PortfolioProject } from '@/lib/portfolio-data'
 import { SiteHeader } from '@/components/site-shell'
 import './portfolio.css'
@@ -160,7 +161,7 @@ export default function PortfolioPage() {
       <section className="portfolio-hero">
         <span className="portfolio-eyebrow">
           <i className="status-pulse" />
-          WEB3SPELL LABS / BUILD ARCHIVE (15)
+          WEB3SPELL LABS / BUILD ARCHIVE (16)
         </span>
         <div className="portfolio-hero-grid">
           <div>
@@ -170,7 +171,7 @@ export default function PortfolioPage() {
               <em>archive.</em>
             </h1>
             <p className="portfolio-lead">
-              The complete index of 15 shipped protocols, dApps, smart contract suites, and developer tools engineered by Web3Spell Labs.
+              The complete index of 16 shipped protocols, dApps, smart contract suites, and developer tools engineered by Web3Spell Labs.
             </p>
           </div>
           <div className="portfolio-metrics">
@@ -214,6 +215,12 @@ export default function PortfolioPage() {
                 <ExternalAction href={project.liveUrl} icon={<ExternalLink size={14} />}>
                   {projectLinkLabel(project)}
                 </ExternalAction>
+                {project.caseStudyUrl && (
+                  <Link href={project.caseStudyUrl}>
+                    <FileText size={14} />
+                    Read case study ↗
+                  </Link>
+                )}
                 <button type="button" onClick={() => setSelected(project)}>View project brief <ArrowUpRight size={14} /></button>
               </div>
             </div>
@@ -426,6 +433,12 @@ export default function PortfolioPage() {
                 <ExternalAction href={selected.githubUrl} icon={<GitBranch size={14} />}>
                   GITHUB
                 </ExternalAction>
+                {selected.caseStudyUrl && (
+                  <Link href={selected.caseStudyUrl}>
+                    <FileText size={14} />
+                    CASE STUDY ↗
+                  </Link>
+                )}
               </div>
             </motion.aside>
           </motion.div>

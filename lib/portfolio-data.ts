@@ -12,6 +12,7 @@ export interface PortfolioProject {
   techStack: string[]
   githubUrl: string
   liveUrl: string
+  caseStudyUrl?: string
   statusText: string
   verifiedContract?: string
   highlight: string
@@ -20,6 +21,7 @@ export interface PortfolioProject {
 export const portfolioCategories = [
   'All Builds',
   'AI × Crypto',
+  'AI × Compute',
   'DeFi & Derivatives',
   'Bitcoin L2 & AA',
   'Creative Tech & Gaming',
@@ -28,8 +30,25 @@ export const portfolioCategories = [
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    id: 'chainpot',
+    id: 'gpux402',
     rank: '01',
+    coverImage: '/images/work/gpux402-cover-hd.webp',
+    title: 'GPU402',
+    category: 'AI × Compute',
+    score: 'N/A',
+    chain: 'AI × Compute',
+    tagline: 'Decentralized GPUs for any TypeScript program, paid for by the request',
+    description: 'A TypeScript SDK and x402 gateway for Lium, the GPU marketplace on Bittensor Subnet 51. An AI agent asks for a GPU, gets an HTTP 402 with a price in USDC on Base or TAO on Bittensor EVM, pays from its own wallet, and receives an SSH-ready pod. GPU time is sold in prepaid 15-minute blocks, and the pod is removed when paid time runs out.',
+    techStack: ['TypeScript', 'Node.js', 'Next.js', 'Docker'],
+    githubUrl: 'https://github.com/GPU402/gpu402',
+    liveUrl: 'https://gpu402.vercel.app',
+    caseStudyUrl: '/work/gpux402',
+    statusText: 'Live on Testnet · MIT',
+    highlight: 'Four packages (SDK, gateway, agent tools, dashboard) published as gpu402 and @gpu402/tools on npm; ~70 tests, with CI running against the live Lium API.'
+  },
+  {
+    id: 'chainpot',
+    rank: '02',
     coverImage: '/images/work/chainpot-cover-hd.png',
     logoImage: '/images/work/chainpot-logo.jpg',
     title: 'ChainPot',
@@ -46,7 +65,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: 'civitas',
-    rank: '02',
+    rank: '03',
     coverImage: '/images/work/civitas-cover-hd.png',
     logoImage: '/images/work/civitas-logo.png',
     title: 'Civitas',
@@ -63,7 +82,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: 'divergence-router',
-    rank: '03',
+    rank: '04',
     coverImage: '/images/work/divergence-router-cover-hd.png',
     logoImage: '/images/work/divergence-router-logo.jpg',
     title: 'Divergence Router',
@@ -81,7 +100,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'swarm-broker',
     coverImage: '/images/portfolio/swarm-broker.webp',
-    rank: '04',
+    rank: '05',
     title: 'Swarm Broker',
     category: 'AI × Crypto',
     score: '4.92 / 5.0',
@@ -98,7 +117,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'liveness-vault',
     coverImage: '/images/portfolio/liveness-vault.webp',
-    rank: '05',
+    rank: '06',
     title: 'Liveness Vault',
     category: 'Bitcoin L2 & AA',
     score: '4.90 / 5.0',
@@ -115,7 +134,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'skyscreen',
     coverImage: '/images/portfolio/skyscreen.webp',
-    rank: '06',
+    rank: '07',
     title: 'SkyScreen',
     category: 'Creative Tech & Gaming',
     score: '4.88 / 5.0',
@@ -131,7 +150,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'instacredit',
     coverImage: '/images/portfolio/instacredit.webp',
-    rank: '07',
+    rank: '08',
     title: 'InstaCredit',
     category: 'AI × Crypto',
     score: '4.80 / 5.0',
@@ -148,7 +167,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'labelo',
     coverImage: '/images/portfolio/labelo.webp',
-    rank: '08',
+    rank: '09',
     title: 'Labelo',
     category: 'AI × Crypto',
     score: '4.75 / 5.0',
@@ -164,7 +183,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'permit-wiz',
     coverImage: '/images/portfolio/permit-wiz.webp',
-    rank: '09',
+    rank: '10',
     title: 'Permit-Wiz',
     category: 'Bitcoin L2 & AA',
     score: '4.70 / 5.0',
@@ -180,7 +199,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'fee-radar',
     coverImage: '/images/portfolio/fee-radar.webp',
-    rank: '10',
+    rank: '11',
     title: 'Fee-Radar',
     category: 'Bitcoin L2 & AA',
     score: '4.65 / 5.0',
@@ -196,7 +215,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'rootstock-paymaster',
     coverImage: '/images/portfolio/rootstock-paymaster.webp',
-    rank: '11',
+    rank: '12',
     title: 'Rootstock Paymaster Kit',
     category: 'Bitcoin L2 & AA',
     score: '4.65 / 5.0',
@@ -213,7 +232,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'metapass',
     coverImage: '/images/portfolio/metapass.webp',
-    rank: '12',
+    rank: '13',
     title: 'MetaPass',
     category: 'DeFi & Derivatives',
     score: '4.55 / 5.0',
@@ -229,7 +248,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'pokerliars',
     coverImage: '/images/portfolio/pokerliars.webp',
-    rank: '13',
+    rank: '14',
     title: 'PokerLiars',
     category: 'Creative Tech & Gaming',
     score: '4.50 / 5.0',
@@ -245,7 +264,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'petoverse-web',
     coverImage: '/images/portfolio/petoverse.webp',
-    rank: '14',
+    rank: '15',
     title: 'Petoverse',
     category: 'Creative Tech & Gaming',
     score: '4.45 / 5.0',
@@ -261,7 +280,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'elf-escrow',
     coverImage: '/images/portfolio/elf-escrow.webp',
-    rank: '15',
+    rank: '16',
     title: 'Elf Escrow',
     category: 'AI × Crypto',
     score: '4.40 / 5.0',
