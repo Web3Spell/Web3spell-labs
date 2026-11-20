@@ -48,7 +48,7 @@ const pageCards: Record<string, OgCard> = {
     title: 'Engineered for',
     accent: 'production.',
     description:
-      'Case studies on GPU402, Civitas, ChainPot, Divergence Router and Core Nexus, down to contracts, invariants and field results.',
+      'Case studies on GPU402, Zhi, Civitas, ChainPot, Divergence Router and Core Nexus, down to contracts, invariants and field results.',
     art: ART.settlementRotor,
     path: '/work',
   },

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import {
   ArrowUpRight,
   BookOpen,
+  Bot,
   Check,
   Code2,
   Compass,
@@ -151,7 +152,7 @@ const navMenus: Record<
         items: [
           {
             title: 'All Case Studies',
-            tag: '05 flagship dossiers',
+            tag: '06 flagship dossiers',
             href: '/work',
             icon: Layers,
           },
@@ -165,6 +166,12 @@ const navMenus: Record<
             tag: 'x402 GPUs on Bittensor',
             href: '/work/gpux402',
             icon: Server,
+          },
+          {
+            title: 'Zhi 智',
+            tag: 'Guarded AI trading on Injective',
+            href: '/work/zhi',
+            icon: Bot,
           },
           {
             title: 'Civitas',
@@ -213,7 +220,7 @@ const navMenus: Record<
         items: [
           {
             title: 'Full Archive',
-            tag: '16 shipped systems',
+            tag: '17 shipped systems',
             href: '/portfolio',
             icon: FolderGit2,
           },
@@ -645,7 +652,7 @@ export function SiteFooter() {
           <span className="section-kicker">SITEMAP</span>
           <Link href="/services">Services</Link>
           <Link href="/work">Case Studies</Link>
-          <Link href="/portfolio">Build Archive (16)</Link>
+          <Link href="/portfolio">Build Archive (17)</Link>
           <Link href="/spellcast">SpellCast</Link>
           <Link href="/lab">The Lab</Link>
           <Link href="/insights">Insights</Link>

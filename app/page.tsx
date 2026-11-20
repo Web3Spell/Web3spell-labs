@@ -119,7 +119,7 @@ const services = [
 ]
 
 const episodeDurations = ['42:18', '38:05', '46:12', '41:20']
-const featuredCaseStudies = caseStudies.slice(0, 5)
+const featuredCaseStudies = caseStudies.slice(0, 6)
 
 const eventMoments = [
   {
@@ -707,7 +707,7 @@ export default function Page() {
 
         <div className="work-footer">
           <p>
-            Deep-dive case studies cover our flagship engagements; the Build Archive indexes all 16 shipped protocols, dApps, and tools.
+            Deep-dive case studies cover our flagship engagements; the Build Archive indexes all 17 shipped protocols, dApps, and tools.
           </p>
           <div className="work-footer-links">
             <Link className="text-cta" href="/work">
