@@ -1,6 +1,9 @@
 import { ArrowUpRight, Play } from 'lucide-react'
 import { PageShell } from '@/components/site-shell'
 import { episodes } from '@/lib/content'
+import { cardPageMetadata } from '@/lib/seo'
+
+export const metadata = cardPageMetadata('spellcast', 'Spellcast | Web3Spell Labs')
 
 export default function SpellcastPage() {
   return (

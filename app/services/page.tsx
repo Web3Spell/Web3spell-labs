@@ -4,6 +4,9 @@ import { PageShell } from '@/components/site-shell'
 import { coreServicesList } from '@/lib/services-data'
 import { caseStudies } from '@/lib/content'
 import { BookingButton } from '@/components/booking-widget'
+import { cardPageMetadata } from '@/lib/seo'
+
+export const metadata = cardPageMetadata('services', 'Services | Web3Spell Labs')
 
 export default function ServicesPage() {
   return (

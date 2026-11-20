@@ -16,6 +16,13 @@ export const metadata: Metadata = {
     url: 'https://labs.web3spell.fun',
     siteName: 'web3spell labs',
     type: 'website',
+    images: [{ url: '/og/home.png', width: 1200, height: 630, alt: 'Web3 Spells, engineered to work.' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'web3spell labs',
+    description: 'Independent Web3 product engineering, smart contract architecture, and developer relations studio.',
+    images: ['/og/home.png'],
   },
   icons: {
     icon: [

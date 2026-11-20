@@ -3,6 +3,9 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { PageShell } from '@/components/site-shell'
 import { ProjectArtwork } from '@/components/project-artwork'
 import { caseStudies } from '@/lib/content'
+import { cardPageMetadata } from '@/lib/seo'
+
+export const metadata = cardPageMetadata('work', 'Case Studies | Web3Spell Labs')
 
 function cleanSummary(text: string) {
   return text.replace(/\*\*(.*?)\*\*/g, '$1').replace(/`(.*?)`/g, '$1')

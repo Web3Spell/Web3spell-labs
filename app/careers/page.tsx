@@ -1,13 +1,9 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { PageShell } from '@/components/site-shell';
+import { cardPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Careers | Web3Spell Labs',
-  description:
-    'Join a 10-person senior engineering, design, and developer relations studio shipping production protocols and ecosystem programs.',
-};
+export const metadata = cardPageMetadata('careers', 'Careers | Web3Spell Labs');
 
 interface OpenRole {
   code: string;

@@ -1,13 +1,32 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react'
 import { PageShell } from '@/components/site-shell'
 import { richServices } from '@/lib/services-data'
+import { pageMetadata } from '@/lib/seo'
 import { caseStudies } from '@/lib/content'
 import { BookingButton } from '@/components/booking-widget'
 
 export function generateStaticParams() {
   return richServices.map((service) => ({ slug: service.slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const service = richServices.find((item) => item.slug === slug)
+  if (!service) return {}
+  return pageMetadata({
+    title: `${service.title} ${service.titleAccent} | Web3Spell Labs`,
+    description: service.description,
+    path: `/services/${service.slug}`,
+    image: `/og/service-${service.slug}.png`,
+    imageAlt: `${service.title} ${service.titleAccent}`,
+  })
 }
 
 export default async function ServiceDetail({

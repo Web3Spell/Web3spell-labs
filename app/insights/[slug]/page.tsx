@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { PageShell } from '@/components/site-shell';
+import { pageMetadata } from '@/lib/seo';
 import { caseStudies } from '@/lib/content';
 import {
   getAdjacentInsights,
@@ -30,10 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
+  return pageMetadata({
     title: `${article.title} | Insights | Web3Spell Labs`,
     description: article.excerpt,
-  };
+    path: `/insights/${article.slug}`,
+    image: `/og/insight-${article.slug}.png`,
+    imageAlt: article.title,
+    type: 'article',
+  });
 }
 
 export default async function InsightArticlePage({ params }: Props) {

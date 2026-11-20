@@ -1,5 +1,8 @@
 import { ArrowUpRight } from 'lucide-react'
 import { PageShell, RouteHero } from '@/components/site-shell'
+import { cardPageMetadata } from '@/lib/seo'
+
+export const metadata = cardPageMetadata('lab', 'The Core Lab | Web3Spell Labs')
 
 const team = [
   {

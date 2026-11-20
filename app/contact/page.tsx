@@ -1,6 +1,9 @@
 import { PageShell } from '@/components/site-shell'
 import { ProjectEnquiryForm } from '@/components/project-enquiry-form'
 import { FaqAccordion } from '@/components/faq-accordion'
+import { cardPageMetadata } from '@/lib/seo'
+
+export const metadata = cardPageMetadata('contact', 'Contact | Web3Spell Labs')
 
 export default function ContactPage() {
   return (

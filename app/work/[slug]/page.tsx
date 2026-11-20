@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { PageShell } from '@/components/site-shell'
 import { CaseStudyDossier } from '@/components/case-study-dossier'
 import { caseStudies } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 
 export function generateStaticParams() {
   return caseStudies.map((item) => ({ slug: item.slug }))
@@ -17,33 +18,14 @@ export async function generateMetadata({
   const item = caseStudies.find((caseStudy) => caseStudy.slug === slug)
   if (!item) return {}
 
-  const url = `/work/${item.slug}`
-  const title = `${item.title} · Case Study | web3spell labs`
-  const description = item.body
-  const image = item.ogImage ?? item.heroImage
-  const images = image
-    ? [{ url: image, width: 1200, height: 630, alt: `${item.title}: ${item.body}` }]
-    : undefined
-
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: 'web3spell labs',
-      type: 'article',
-      images,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: image ? [image] : undefined,
-    },
-  }
+  return pageMetadata({
+    title: `${item.title} · Case Study | Web3Spell Labs`,
+    description: item.body,
+    path: `/work/${item.slug}`,
+    image: item.ogImage ?? item.heroImage ?? '/og/work.png',
+    imageAlt: `${item.title}: ${item.body}`,
+    type: 'article',
+  })
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
