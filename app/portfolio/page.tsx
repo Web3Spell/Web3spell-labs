@@ -161,7 +161,7 @@ export default function PortfolioPage() {
       <section className="portfolio-hero">
         <span className="portfolio-eyebrow">
           <i className="status-pulse" />
-          WEB3SPELL LABS / BUILD ARCHIVE (16)
+          WEB3SPELL LABS / BUILD ARCHIVE (17)
         </span>
         <div className="portfolio-hero-grid">
           <div>
@@ -171,7 +171,7 @@ export default function PortfolioPage() {
               <em>archive.</em>
             </h1>
             <p className="portfolio-lead">
-              The complete index of 16 shipped protocols, dApps, smart contract suites, and developer tools engineered by Web3Spell Labs.
+              The complete index of 17 shipped protocols, dApps, smart contract suites, and developer tools engineered by Web3Spell Labs.
             </p>
           </div>
           <div className="portfolio-metrics">
@@ -406,7 +406,7 @@ export default function PortfolioPage() {
               </div>
               <p className="portfolio-description">{selected.description}</p>
               <div className="contract-box">
-                <span>VERIFIED CONTRACT</span>
+                <span>{selected.contractLabel ?? 'VERIFIED CONTRACT'}</span>
                 {selected.verifiedContract ? (
                   <>
                     <code>{selected.verifiedContract}</code>

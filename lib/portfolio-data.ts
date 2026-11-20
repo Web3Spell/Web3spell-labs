@@ -15,6 +15,8 @@ export interface PortfolioProject {
   caseStudyUrl?: string
   statusText: string
   verifiedContract?: string
+  /** Label above verifiedContract in the brief; defaults to VERIFIED CONTRACT */
+  contractLabel?: string
   highlight: string
 }
 
@@ -47,8 +49,28 @@ export const portfolioProjects: PortfolioProject[] = [
     highlight: 'Four packages (SDK, gateway, agent tools, dashboard) published as gpu402 and @gpu402/tools on npm; ~70 tests, with CI running against the live Lium API.'
   },
   {
-    id: 'chainpot',
+    id: 'zhi',
     rank: '02',
+    coverImage: '/images/work/zhi-cover-hd.webp',
+    logoImage: '/images/work/zhi-logo.png',
+    title: 'Zhi 智',
+    category: 'AI × Crypto',
+    score: 'N/A',
+    chain: 'Injective EVM',
+    tagline: 'Safe execution layer for AI trading agents on Injective EVM',
+    description: 'An LLM compiles a trading thesis once into a signed, schema-bounded rule tree. A deterministic Rust harness evaluates it on Injective market data, Bittensor Synth (SN50) must agree before any entry, and an on-chain Guardrail Vault enforces risk limits no prompt can override, trading the native orderbook through the exchange precompile. Every fill and skip becomes ERC-8004 reputation evidence.',
+    techStack: ['Solidity 0.8.24', 'Rust', 'Injective EVM', 'Bittensor SN50', 'ERC-8004', 'Next.js 16'],
+    githubUrl: 'https://github.com/zhi-finance/zhi',
+    liveUrl: 'https://zhifi.vercel.app',
+    caseStudyUrl: '/work/zhi',
+    statusText: 'Live on Injective Testnet',
+    verifiedContract: '0xc29CD98f79A6701f74d67FB8C76d244a16453497',
+    contractLabel: 'ZHIFACTORY · INJECTIVE EVM TESTNET',
+    highlight: '59/59 Foundry tests and 24/24 Rust tests; the demo vault placed its first order on Injective testnet through the 0x65 exchange precompile on 10 Nov 2026.'
+  },
+  {
+    id: 'chainpot',
+    rank: '03',
     coverImage: '/images/work/chainpot-cover-hd.png',
     logoImage: '/images/work/chainpot-logo.jpg',
     title: 'ChainPot',
@@ -65,7 +87,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: 'civitas',
-    rank: '03',
+    rank: '04',
     coverImage: '/images/work/civitas-cover-hd.png',
     logoImage: '/images/work/civitas-logo.png',
     title: 'Civitas',
@@ -82,7 +104,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: 'divergence-router',
-    rank: '04',
+    rank: '05',
     coverImage: '/images/work/divergence-router-cover-hd.png',
     logoImage: '/images/work/divergence-router-logo.jpg',
     title: 'Divergence Router',
@@ -100,7 +122,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'swarm-broker',
     coverImage: '/images/portfolio/swarm-broker.webp',
-    rank: '05',
+    rank: '06',
     title: 'Swarm Broker',
     category: 'AI × Crypto',
     score: '4.92 / 5.0',
@@ -117,7 +139,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'liveness-vault',
     coverImage: '/images/portfolio/liveness-vault.webp',
-    rank: '06',
+    rank: '07',
     title: 'Liveness Vault',
     category: 'Bitcoin L2 & AA',
     score: '4.90 / 5.0',
@@ -134,7 +156,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'skyscreen',
     coverImage: '/images/portfolio/skyscreen.webp',
-    rank: '07',
+    rank: '08',
     title: 'SkyScreen',
     category: 'Creative Tech & Gaming',
     score: '4.88 / 5.0',
@@ -150,7 +172,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'instacredit',
     coverImage: '/images/portfolio/instacredit.webp',
-    rank: '08',
+    rank: '09',
     title: 'InstaCredit',
     category: 'AI × Crypto',
     score: '4.80 / 5.0',
@@ -167,7 +189,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'labelo',
     coverImage: '/images/portfolio/labelo.webp',
-    rank: '09',
+    rank: '10',
     title: 'Labelo',
     category: 'AI × Crypto',
     score: '4.75 / 5.0',
@@ -183,7 +205,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'permit-wiz',
     coverImage: '/images/portfolio/permit-wiz.webp',
-    rank: '10',
+    rank: '11',
     title: 'Permit-Wiz',
     category: 'Bitcoin L2 & AA',
     score: '4.70 / 5.0',
@@ -199,7 +221,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'fee-radar',
     coverImage: '/images/portfolio/fee-radar.webp',
-    rank: '11',
+    rank: '12',
     title: 'Fee-Radar',
     category: 'Bitcoin L2 & AA',
     score: '4.65 / 5.0',
@@ -215,7 +237,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'rootstock-paymaster',
     coverImage: '/images/portfolio/rootstock-paymaster.webp',
-    rank: '12',
+    rank: '13',
     title: 'Rootstock Paymaster Kit',
     category: 'Bitcoin L2 & AA',
     score: '4.65 / 5.0',
@@ -232,7 +254,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'metapass',
     coverImage: '/images/portfolio/metapass.webp',
-    rank: '13',
+    rank: '14',
     title: 'MetaPass',
     category: 'DeFi & Derivatives',
     score: '4.55 / 5.0',
@@ -248,7 +270,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'pokerliars',
     coverImage: '/images/portfolio/pokerliars.webp',
-    rank: '14',
+    rank: '15',
     title: 'PokerLiars',
     category: 'Creative Tech & Gaming',
     score: '4.50 / 5.0',
@@ -264,7 +286,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'petoverse-web',
     coverImage: '/images/portfolio/petoverse.webp',
-    rank: '15',
+    rank: '16',
     title: 'Petoverse',
     category: 'Creative Tech & Gaming',
     score: '4.45 / 5.0',
@@ -280,7 +302,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'elf-escrow',
     coverImage: '/images/portfolio/elf-escrow.webp',
-    rank: '16',
+    rank: '17',
     title: 'Elf Escrow',
     category: 'AI × Crypto',
     score: '4.40 / 5.0',
