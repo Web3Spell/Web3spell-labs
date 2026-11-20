@@ -466,7 +466,7 @@ export function CaseStudyDossier({
                     <span>
                       {videoMissing
                         ? 'CONTINUOUS LANDSCAPE REEL · AUTO-LOOPING 16:9 STAGE'
-                        : 'LANDSCAPE AFTERMOVIE · CONTINUOUS 16:9 LOOP'}
+                        : item.loopVideoLabel ?? 'LANDSCAPE AFTERMOVIE · CONTINUOUS 16:9 LOOP'}
                     </span>
                   </div>
                   <span className="case-loop-video-meta">
