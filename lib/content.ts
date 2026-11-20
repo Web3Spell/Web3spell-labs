@@ -52,6 +52,10 @@ export interface CaseStudy {
   built: string
   results?: string
   metrics?: { value: string; label: string; detail: string }[]
+  architectureTabLabel?: string
+  architectureCountNoun?: string
+  specTabLabel?: string
+  specCountNoun?: string
   architectureSectionKicker?: string
   architectureSectionTitle?: string
   architectureSectionSubtitle?: string
@@ -422,6 +426,10 @@ export const caseStudies: CaseStudy[] = [
         detail: 'Every push runs build, typecheck, the test suite (including read-only calls to Lium’s live market) and the dashboard build. No keys or funds needed.',
       },
     ],
+    architectureTabLabel: 'Packages',
+    architectureCountNoun: 'Packages',
+    specTabLabel: 'Pricing & Guarantees',
+    specCountNoun: 'Rules',
     architectureSectionKicker: '03 / FOUR PACKAGES',
     architectureSectionTitle: 'One SDK, one gateway, two ways to rent.',
     architectureSectionSubtitle:

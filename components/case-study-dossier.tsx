@@ -56,18 +56,18 @@ export function CaseStudyDossier({
     availableTabs.push({
       key: '03',
       navId: 'architecture',
-      shortLabel: 'Defense Stack',
+      shortLabel: item.architectureTabLabel ?? 'Defense Stack',
       title: item.architectureSectionTitle ?? 'Why a single primitive is never enough.',
-      countLabel: `${item.architectureLayers.length} Layers`,
+      countLabel: `${item.architectureLayers.length} ${item.architectureCountNoun ?? 'Layers'}`,
     })
   }
   if (item.cryptoRelations && item.circuitConstraints) {
     availableTabs.push({
       key: '04',
       navId: 'specification',
-      shortLabel: 'Cryptographic Spec',
+      shortLabel: item.specTabLabel ?? 'Cryptographic Spec',
       title: item.specSectionTitle ?? 'Cryptographic Specification & Invariants.',
-      countLabel: `${item.cryptoRelations.length + item.circuitConstraints.length} Specs`,
+      countLabel: `${item.cryptoRelations.length + item.circuitConstraints.length} ${item.specCountNoun ?? 'Specs'}`,
     })
   }
   if (item.lifecyclePhases && item.lifecyclePhases.length > 0) {
