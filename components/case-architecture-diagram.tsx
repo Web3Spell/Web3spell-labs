@@ -20,6 +20,51 @@ interface ArchitectureDiagramSpec {
 }
 
 const diagramSpecs: Record<string, ArchitectureDiagramSpec> = {
+  gpux402: {
+    kicker: 'SYSTEM ARCHITECTURE',
+    title: 'An HTTP 402 in front of Lium’s GPU market.',
+    nodes: [
+      {
+        id: 'agent',
+        stepNum: '01',
+        title: 'Agent Wallet',
+        descriptor: 'USDC or TAO',
+        detailTooltip: 'Signs an x402 payment for the exact quoted price and keeps its own SSH private key',
+      },
+      {
+        id: 'gateway',
+        stepNum: '02',
+        title: 'GPU402 Gateway',
+        descriptor: '15-min Prepaid Blocks',
+        detailTooltip: 'Quotes, verifies the payment, rents on Lium, then settles. Removes pods at paid expiry',
+        accent: true,
+      },
+      {
+        id: 'facilitator',
+        stepNum: '03',
+        title: 'x402 Facilitator',
+        descriptor: 'Verify & Settle',
+        detailTooltip: 'Checks the EIP-3009 USDC authorization on Base and settles it only after the rent succeeds',
+      },
+      {
+        id: 'lium',
+        stepNum: '04',
+        title: 'Lium (SN51)',
+        descriptor: 'GPU Marketplace',
+        detailTooltip: 'Rents the node capped at the quoted price and schedules its own removal as a backstop',
+        accent: true,
+      },
+      {
+        id: 'miner',
+        stepNum: '05',
+        title: 'Miner’s GPU',
+        descriptor: 'SSH-Ready Pod',
+        detailTooltip: 'The agent connects over SSH with its own key and runs the job',
+      },
+    ],
+    edgeLabels: ['402 + Payment', 'Verify', 'Capped Rent', 'Start Pod'],
+    returnNote: 'Settlement returns a transaction hash to the agent; the gateway and Lium both remove the pod when paid time ends.',
+  },
   civitas: {
     kicker: 'SYSTEM ARCHITECTURE',
     title: 'Four-layer confidential payroll pipeline.',

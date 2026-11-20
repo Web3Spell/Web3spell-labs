@@ -360,8 +360,318 @@ export const services: Service[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'civitas',
+    slug: 'gpux402',
     number: '01',
+    label: 'CASE STUDY',
+    title: 'GPU402',
+    body: 'Decentralized GPUs for any TypeScript program, paid for by the request.',
+    meta: 'BITTENSOR SN51 · LIUM · x402 · BASE',
+    href: 'gpu402.vercel.app',
+    liveUrl: 'https://gpu402.vercel.app',
+    githubUrl: 'https://github.com/GPU402/gpu402',
+    extraLinks: [
+      { label: 'gpu402 on npm', url: 'https://www.npmjs.com/package/gpu402' },
+      { label: '@gpu402/tools on npm', url: 'https://www.npmjs.com/package/@gpu402/tools' },
+    ],
+    network: 'Lium · Bittensor Subnet 51',
+    settlementAsset: 'USDC on Base · TAO on Bittensor EVM',
+    timeline: 'v0.2.0 · Bittensor Builders House 2026',
+    tone: 'dark',
+    heroImage: '/images/work/gpux402-cover-hd.webp',
+    client: 'GPU402 (open source · MIT)',
+    techStack: [
+      'TypeScript',
+      'Node.js 22',
+      'Next.js 16 / React 19',
+      'Docker',
+      'x402 v2 (@x402/hono, @x402/evm)',
+      'Hono',
+      'viem',
+      'ssh2 · openapi-fetch',
+      'Vercel AI SDK · LangChain.js',
+      'three.js',
+    ],
+    role: 'Protocol design, TypeScript SDK, x402 gateway, agent tools and dashboard engineering',
+    problem:
+      'Lium, the GPU marketplace on **Bittensor Subnet 51**, gives TypeScript developers generated types but no client, so every integrator rewrites the same node picking, retries, boot polling, SSH and cleanup. AI agents have it worse: renting a GPU needs **an account, an API key and a card**, which an agent cannot get on its own. HTTP status **402 Payment Required** has been reserved for this kind of machine-to-machine payment since 1997 and was never put to use.',
+    approach:
+      'We split the work into **four packages**. A typed SDK, generated from Lium’s own OpenAPI spec, handles renting for developers who hold a Lium key. A small **x402 gateway** holds one Lium account and sells GPU time in **prepaid 15-minute blocks**: an agent asks for a GPU, receives a `402` with an exact price in **USDC on Base or TAO on Bittensor EVM**, signs a payment from its own wallet and asks again. Agent tools wrap both paths for the **Vercel AI SDK** and **LangChain.js**, and a dashboard shows every rental from the live gateway, Lium and the Bittensor chain.',
+    built:
+      'Four packages: **gpu402**, a TypeScript client for all **210 Lium API paths** with cheapest-node renting, boot waiting, SSH exec and spend caps; the **x402 gateway**, a Docker-ready service that rents first and settles second; **@gpu402/tools**, with `rentGpu`, `runOnGpu`, `stopGpu` and `listGpus` for agents; and a **Next.js dashboard** with a playground that rents a GPU from your own browser wallet. About **70 tests** cover the SDK, tools and gateway, and CI runs them against the **live Lium API** on every push.',
+    results:
+      '~70 tests · 15-minute prepaid blocks · 4 packages · CI against the live Lium API.',
+    metrics: [
+      {
+        value: '~70',
+        label: 'TESTS ACROSS SDK, TOOLS & GATEWAY',
+        detail: 'Commands run over a real SSH connection, USDC payments carry real EIP-3009 signatures, and TAO payments are signed transactions mined on a local anvil node with Bittensor EVM’s chain id.',
+      },
+      {
+        value: '15 min',
+        label: 'PREPAID GPU BLOCKS',
+        detail: 'Block price is Lium’s hourly price × 0.25 × (1 + margin). A quote holds for five minutes, and paid time starts when the pod answers on SSH, not when the payment is signed.',
+      },
+      {
+        value: '4',
+        label: 'PACKAGES',
+        detail: 'The gpu402 SDK, the x402 gateway, @gpu402/tools for the Vercel AI SDK and LangChain.js, and the live dashboard.',
+      },
+      {
+        value: 'Live',
+        label: 'CI AGAINST THE LIUM API',
+        detail: 'Every push runs build, typecheck, the test suite (including read-only calls to Lium’s live market) and the dashboard build. No keys or funds needed.',
+      },
+    ],
+    architectureSectionKicker: '03 / FOUR PACKAGES',
+    architectureSectionTitle: 'One SDK, one gateway, two ways to rent.',
+    architectureSectionSubtitle:
+      'Developers with a Lium key use the SDK directly. Agents with only a wallet go through the gateway. The tools and dashboard sit on top of both.',
+    archCol1Label: 'WHAT IT HANDLES',
+    archCol2Label: 'WITHOUT IT',
+    architectureLayers: [
+      {
+        layer: '01',
+        name: 'gpu402 SDK',
+        stack: 'packages/sdk · openapi-fetch · ssh2 · types generated from Lium’s OpenAPI spec',
+        threatEliminated: 'Picks the **cheapest matching node**, moves to the next one when a node is taken, waits for boot, runs commands over SSH with host-key pinning, and refuses any rent that would pass a **budget cap**.',
+        failureModeIfDropped: 'Every integrator rewrites node selection, retries, boot polling and cleanup by hand against **210 raw API paths**.',
+      },
+      {
+        layer: '02',
+        name: 'x402 Gateway',
+        stack: 'apps/gateway · Hono · @x402/hono · SQLite ledger · Docker',
+        threatEliminated: 'Sells GPU time in **prepaid 15-minute blocks** to any wallet. Verifies the payment, rents on Lium capped at the quoted price, then settles. Removes pods at paid expiry.',
+        failureModeIfDropped: 'An agent needs **its own Lium account, API key and card** before it can rent anything.',
+      },
+      {
+        layer: '03',
+        name: '@gpu402/tools',
+        stack: 'packages/tools · Vercel AI SDK · LangChain.js DynamicStructuredTool',
+        threatEliminated: 'Gives a model `rentGpu`, `runOnGpu`, `stopGpu` and `listGpus`. One flag switches between a Lium key and **x402 wallet payments**, with a per-payment USD cap.',
+        failureModeIfDropped: 'Each agent framework needs its own glue code for the 402 handshake, SSH keys and pod cleanup.',
+      },
+      {
+        layer: '04',
+        name: 'Dashboard',
+        stack: 'apps/dashboard · Next.js 16 · three.js · live gateway event stream',
+        threatEliminated: 'Shows every rental, payment and pod from the **live gateway, Lium and Bittensor Finney**, with a playground that rents a GPU from the visitor’s own wallet.',
+        failureModeIfDropped: 'There is no way to see, outside a terminal, that a payment settled and a pod ran.',
+      },
+    ],
+    specSectionKicker: '04 / PRICING & PAYMENT RULES',
+    specSectionTitle: 'How a price is set, and what the gateway guarantees.',
+    specSectionSubtitle:
+      'Amounts are computed in integer micro-USDC and rounded up. Each rule below is enforced in the gateway and covered by tests.',
+    specLeftPanelKicker: 'PRICING & PAYMENT',
+    specRightPanelKicker: 'GATEWAY GUARANTEES',
+    cryptoRelations: [
+      {
+        symbol: 'Block price',
+        formula: 'block_usd := lium_hourly × 0.25 × (1 + MARGIN)   (default MARGIN = 0.10)',
+        description: 'One block is 15 minutes. No block is sold above MAX_BLOCK_PRICE_USD (default $1). Example from the README: one RTX 4090 block quoted at $0.096250 USDC.',
+      },
+      {
+        symbol: 'USDC on Base',
+        formula: 'pay := EIP-3009 transferWithAuthorization(exact amount)',
+        description: 'A signature, not a transaction, so the agent needs no gas. Verified and settled through the public x402 facilitator.',
+      },
+      {
+        symbol: 'TAO on Bittensor EVM',
+        formula: 'scheme "native": signed, unbroadcast transfer → checked → rent → broadcast',
+        description: 'TAO has no transfer authorization, so GPU402 adds its own x402 scheme. The TAO price is the median of four exchange feeds, fixed for the life of the quote. If the feeds are down, the TAO offer drops out and USDC keeps working.',
+      },
+      {
+        symbol: 'Pod ownership',
+        formula: 'X-GPU402-Signature := EIP-191 sign(ownershipMessage(podId, timestamp))',
+        description: 'To read SSH details or stop a pod, the agent proves it is the wallet that paid. The signature is tied to one pod and valid for five minutes.',
+      },
+    ],
+    circuitConstraints: [
+      {
+        id: 'G1 · Rent first, settle second',
+        expression: 'verify(payment) → rent(Lium) → settle(payment)',
+        purpose: 'If Lium cannot rent, the payment is never settled. If settlement fails after the rent, the pod is removed at once.',
+      },
+      {
+        id: 'G2 · Quoted price is the ceiling',
+        expression: 'rent(node, maxPrice = quoted_price)',
+        purpose: 'A quote holds for five minutes, and the rent goes to Lium with that price as a cap, so the gateway cannot lose money on a node whose price rose.',
+      },
+      {
+        id: 'G3 · Two clocks',
+        expression: 'sweeper(paid_expiry) ∧ lium_scheduled_removal(paid_expiry + few min)',
+        purpose: 'Each pod is removed twice over. If the gateway crashes, Lium still cleans up; on restart the gateway removes any pod it has no record of.',
+      },
+      {
+        id: 'G4 · Refund on failed boot',
+        expression: 'pod not up within START_TIMEOUT_MIN (12) → remove + refund on-chain',
+        purpose: 'A paid pod that never boots is removed and the payment is sent back in the asset the agent paid with.',
+      },
+      {
+        id: 'G5 · No balance, no 402',
+        expression: 'lium_balance ≥ 15-min rule(running pods + new pod) + RESERVE_USD',
+        purpose: 'Before quoting, the gateway checks it can fund the rent. If it cannot, it says so and never asks for payment.',
+      },
+    ],
+    lifecycleSectionKicker: '05 / ONE PAID RENTAL',
+    lifecycleSectionTitle: 'Two HTTP calls to rent, one signed call to connect.',
+    lifecyclePhases: [
+      {
+        phase: 'PHASE I · QUOTE & PAY',
+        title: 'The agent gets a 402 with an exact price and pays from its own wallet.',
+        steps: [
+          {
+            step: '01',
+            actor: 'Agent (wallet)',
+            action: 'POST /rent',
+            detail: 'Sends the GPU model, number of blocks and its SSH public key. The private key never leaves the agent’s process.',
+          },
+          {
+            step: '02',
+            actor: 'GPU402 Gateway',
+            action: '402 Payment Required',
+            detail: 'Returns a PAYMENT-REQUIRED header with the exact price, offered in USDC on Base and TAO on Bittensor EVM, held for five minutes.',
+          },
+          {
+            step: '03',
+            actor: 'Agent (wallet)',
+            action: 'POST /rent + signed payment',
+            detail: 'Signs the payment for exactly the quoted amount and sends the same request again with the signature attached.',
+          },
+          {
+            step: '04',
+            actor: 'x402 Facilitator',
+            action: 'Verify',
+            detail: 'The gateway verifies the payment before doing anything that costs money.',
+          },
+        ],
+      },
+      {
+        phase: 'PHASE II · RENT, RUN & RELEASE',
+        title: 'The gateway rents on Lium, settles, and removes the pod when paid time ends.',
+        steps: [
+          {
+            step: '05',
+            actor: 'Lium (SN51)',
+            action: 'Rent, capped at the quoted price',
+            detail: 'The gateway rents the node on Lium with the quote as a price ceiling. Lium starts the pod on a miner’s GPU.',
+          },
+          {
+            step: '06',
+            actor: 'x402 Facilitator',
+            action: 'Settle',
+            detail: 'Only after the rent succeeds does the payment settle. The agent receives 201 Created with the transaction hash.',
+          },
+          {
+            step: '07',
+            actor: 'Agent (wallet)',
+            action: 'GET /pods/:id (signed)',
+            detail: 'Proves ownership with an EIP-191 signature and receives the SSH command. Paid time starts when the pod answers on SSH.',
+          },
+          {
+            step: '08',
+            actor: 'Miner’s GPU',
+            action: 'SSH, run the job',
+            detail: 'The agent connects with its own key and runs its workload.',
+          },
+          {
+            step: '09',
+            actor: 'GPU402 Gateway',
+            action: 'Remove at paid expiry',
+            detail: 'The sweeper removes the pod when paid time ends, backed by a removal Lium schedules on its own servers.',
+          },
+        ],
+      },
+    ],
+    decisionsSectionKicker: '06 / DECISIONS WORTH KNOWING ABOUT',
+    decisionsSectionTitle: 'The trade-offs behind the gateway.',
+    engineeringDecisions: [
+      {
+        index: '01',
+        title: 'Rent in the gap between verify and settle',
+        rationale:
+          'The x402 middleware verifies a payment before the handler runs and settles only if the handler succeeds. GPU402 rents the pod in that gap, so **nobody pays for a GPU that was not rented**, and a rent whose settlement fails is removed on the spot.',
+      },
+      {
+        index: '02',
+        title: 'Generate the SDK from Lium’s own OpenAPI spec',
+        rationale:
+          'The raw client is typed from Lium’s published spec, so when Lium’s API changes, regenerating keeps the SDK in step. Failures come back as **typed errors built from Lium’s own error codes**, and a rent is retried only when it carries an idempotency key, so a retry can never rent twice.',
+      },
+      {
+        index: '03',
+        title: 'Two currencies in one 402',
+        rationale:
+          'Every quote is offered in **USDC on Base** and **TAO on Bittensor EVM** at the same USD price. USDC is gasless through EIP-3009. TAO needed a new `native` scheme: the agent signs a plain transfer, the gateway checks recipient, amount, signer, nonce and balance, rents, and only then broadcasts. The trade-off is that a TAO payment costs the agent a small network fee.',
+      },
+      {
+        index: '04',
+        title: 'Keys stay where they were made',
+        rationale:
+          'Agents bring an SSH public key and keep the private half; payments are signed in the agent’s process. The gateway holds **only its own Lium key**. The SDK sends that key only to Lium, never logs it, and has no telemetry. SSH host keys are pinned on first connect and a changed key is refused.',
+      },
+    ],
+    galleryNavLabel: '03 Product Gallery',
+    gallerySectionKicker: '03 / THE DASHBOARD',
+    gallerySectionTitle: 'Every number comes from the',
+    gallerySectionTitleEm: 'live gateway.',
+    gallerySectionSubtitle:
+      'Screens from the GPU402 dashboard. Each panel reads from the running gateway, Lium’s market or the Bittensor chain, and the playground rents a real GPU from the visitor’s wallet.',
+    galleryArchiveLabel: 'DASHBOARD · 08 SCREENS FROM GPU402.VERCEL.APP',
+    galleryImages: [
+      {
+        src: '/images/work/gpux402/hero.webp',
+        title: 'GPUs that agents pay for themselves',
+        caption: 'A globe of real Lium GPU nodes inside an x402 payment ring, with the latest rental events.',
+        tag: 'HOME',
+      },
+      {
+        src: '/images/work/gpux402/terminal.webp',
+        title: 'How it works',
+        caption: 'A terminal replays the latest real rental from the gateway’s events: the 402 quote, the payment, the rent on Lium, SSH and the release.',
+        tag: 'REPLAY',
+      },
+      {
+        src: '/images/work/gpux402/playground.webp',
+        title: 'Playground',
+        caption: 'A real HTTP 402 decoded into its USDC and TAO offers, next to the matching SDK code. Pay and rent from your own wallet.',
+        tag: 'PLAYGROUND',
+      },
+      {
+        src: '/images/work/gpux402/gpu.webp',
+        title: 'A real machine',
+        caption: 'A three.js GPU card whose fans spin up while a real pod is live.',
+        tag: '3D',
+      },
+      {
+        src: '/images/work/gpux402/proof.webp',
+        title: 'Proof',
+        caption: 'What agents paid over x402, split between USDC and TAO, with the latest settlements linked to the chain.',
+        tag: 'SETTLEMENTS',
+      },
+      {
+        src: '/images/work/gpux402/packages.webp',
+        title: 'Packages',
+        caption: 'Version, licence, size and publish date for gpu402 and @gpu402/tools, read live from the npm registry.',
+        tag: 'NPM',
+      },
+      {
+        src: '/images/work/gpux402/api.webp',
+        title: 'API explorer',
+        caption: 'Every endpoint the gateway lists at GET /. The free ones run on the page.',
+        tag: 'API',
+      },
+      {
+        src: '/images/work/gpux402/network.webp',
+        title: 'Network',
+        caption: 'Subnet 51 miners read from Bittensor Finney, and Lium’s live market priced in 15-minute blocks.',
+        tag: 'SN51',
+      },
+    ],
+  },
+  {
+    slug: 'civitas',
+    number: '02',
     label: 'CASE STUDY',
     title: 'Civitas',
     body: 'Four-layer confidential payroll on Solana.',
@@ -621,7 +931,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'chainpot',
-    number: '02',
+    number: '03',
     label: 'CASE STUDY',
     title: 'ChainPot',
     body: 'Formally verified communal savings & credit protocol.',
@@ -871,7 +1181,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'divergence-router',
-    number: '03',
+    number: '04',
     label: 'CASE STUDY',
     title: 'Divergence Router',
     body: 'Human-centric divergence detection & atomic multi-leg execution on Somnia.',
@@ -1111,7 +1421,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'core-nexus',
-    number: '04',
+    number: '05',
     label: 'ECOSYSTEM & HACKATHON',
     title: 'Core Nexus',
     body: "Central India's biggest 36-hour Web3 hackathon & builder bootcamp at Jagran Lakecity University, Bhopal, activating 250+ on-campus builders and 150+ shipped onchain projects.",

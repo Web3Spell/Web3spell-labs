@@ -10,6 +10,12 @@ const projectMedia: Record<
     domain: string
   }
 > = {
+  gpux402: {
+    src: '/images/work/gpux402-cover-hd.webp',
+    alt: 'GPU402 dashboard: a globe of Lium GPU nodes inside an x402 payment ring',
+    tag: 'GPU402 · BITTENSOR SN51',
+    domain: 'gpu402.vercel.app',
+  },
   civitas: {
     src: '/images/work/civitas-cover-hd.png',
     logo: '/images/work/civitas-logo.png',
