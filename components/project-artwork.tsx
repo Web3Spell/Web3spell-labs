@@ -16,6 +16,13 @@ const projectMedia: Record<
     tag: 'GPU402 · BITTENSOR SN51',
     domain: 'gpu402.vercel.app',
   },
+  zhi: {
+    src: '/images/work/zhi-cover-hd.webp',
+    logo: '/images/work/zhi-logo.png',
+    alt: 'Zhi landing page: trading agents, bound by the chain, with the 智 seal',
+    tag: 'ZHI · INJECTIVE EVM',
+    domain: 'zhifi.vercel.app',
+  },
   civitas: {
     src: '/images/work/civitas-cover-hd.png',
     logo: '/images/work/civitas-logo.png',

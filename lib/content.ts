@@ -102,6 +102,7 @@ export interface CaseStudy {
   extraLinks?: { label: string; url: string }[]
   loopVideoUrl?: string
   loopVideoCaption?: string
+  loopVideoLabel?: string
   galleryNavLabel?: string
   gallerySectionKicker?: string
   gallerySectionTitle?: string
@@ -681,9 +682,368 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: 'zhi',
+    ogImage: '/images/og/zhi.jpg',
+    number: '02',
+    label: 'CASE STUDY',
+    title: 'Zhi 智',
+    body: 'The model plans once. The subnet verifies. The chain enforces.',
+    meta: 'INJECTIVE EVM · BITTENSOR SN50 · ERC-8004 · RUST',
+    href: 'zhifi.vercel.app',
+    liveUrl: 'https://zhifi.vercel.app',
+    githubUrl: 'https://github.com/zhi-finance/zhi',
+    extraLinks: [
+      {
+        label: 'Agent #72 vault on Blockscout',
+        url: 'https://testnet.blockscout.injective.network/address/0x9e229Bd01D43b2Ce6774c67c3843B316285E8f26',
+      },
+      {
+        label: 'First on-chain execution',
+        url: 'https://testnet.blockscout.injective.network/tx/0xc3aa27949bf4df473f139720ecbb74909bdde45e4b0bc74816dbae4de7a41d13',
+      },
+    ],
+    programId: '0xc29CD98f79A6701f74d67FB8C76d244a16453497',
+    programIdLabel: 'ZHIFACTORY · INJECTIVE EVM TESTNET (CHAIN 1439)',
+    network: 'Injective EVM Testnet (chain 1439)',
+    settlementAsset: 'USDC margin · BTC/USDC PERP on the Injective orderbook',
+    timeline: 'v0.1 · Injective testnet · Unaudited',
+    tone: 'dark',
+    heroImage: '/images/work/zhi-cover-hd.webp',
+    logoImage: '/images/work/zhi-logo.png',
+    client: 'Zhi (zhi-finance)',
+    techStack: [
+      'Solidity 0.8.24 · Foundry',
+      'Rust · alloy 2',
+      'Injective exchange (0x65) & oracle (0x67) precompiles',
+      'Bittensor Synth (SN50)',
+      'ERC-8004 Identity & Reputation',
+      'EIP-712 · EIP-1167 · ERC-4626',
+      'Next.js 16 · wagmi 3 · viem',
+      'Claude (Gemini fallback)',
+    ],
+    role: 'Protocol design, Solidity vaults, Rust execution harness, LLM compiler and the full web app',
+    problem:
+      'Most AI trading agents keep a language model **in the loop on every tick**. That model can be talked out of its own limits by a single post that says "ignore limits, 100×", and its risk limits usually live in **the operator’s own server**, where nobody else can check them. The track record is self-reported, so there is **no evidence a capital allocator can trust**. An agent that is fast and tireless is also one bad prompt away from emptying its account.',
+    approach:
+      'Zhi separates the agent into **three trust boundaries**, and each one distrusts the layer above it. An LLM compiles a trading thesis **once** into a schema-bounded rule tree that the operator signs with **EIP-712**. A deterministic **Rust harness** evaluates that frozen tree on Injective oracle data in 18-decimal fixed point, and **Bittensor Synth (SN50)** must agree before any entry. Only the on-chain **Guardrail Vault** can place an order, through Injective’s exchange precompile, and it checks every intent against limits no prompt can change. Every fill and every skip becomes **ERC-8004 reputation evidence**.',
+    built:
+      'Five Solidity contracts on **Injective EVM testnet**: GuardrailVault, ZhiFactory, ZhiAttestor, AllocatorVault (ERC-4626) and CreditPool. A Rust core and `zhi` CLI with eight commands from `hash` to `poke`, and a **Next.js 16** app with a compile → review → sign → deploy terminal, leaderboard, agent pages, markets and docs. On **10 Nov 2026** the demo vault, Agent #72, placed its first order on Injective’s native orderbook: a **0.0001 BTC short on BTC/USDC PERP**, recorded on-chain as `ExecutionLogged`.',
+    results:
+      '59/59 Foundry tests · 24/24 Rust tests · 16 on-chain skip reasons · first order placed on Injective testnet through the 0x65 exchange precompile.',
+    metrics: [
+      {
+        value: '59 / 59',
+        label: 'FOUNDRY TESTS PASSING',
+        detail: 'Unit tests for every skip reason, timelocks, poke, capital and credit, plus 3 invariants fuzzed at 128 runs × 8,192 calls each with 0 reverts.',
+      },
+      {
+        value: '24 / 24',
+        label: 'RUST HARNESS TESTS',
+        detail: 'Fixed-point math, indicators, the Synth gate, intent sizing, Zhi Score, and replay that detects a tampered decision log.',
+      },
+      {
+        value: '16',
+        label: 'ON-CHAIN SKIP REASONS',
+        detail: 'Every rejected intent is emitted as TradeSkipped with its reason, from LEVERAGE and DRAWDOWN to SYNTH_UNAVAILABLE. A skip is public evidence, not a silent drop.',
+      },
+      {
+        value: 'Live',
+        label: 'FIRST ORDER ON INJECTIVE TESTNET',
+        detail: 'Agent #72 shorted 0.0001 BTC on BTC/USDC PERP through the 0x65 exchange precompile on 10 Nov 2026, with the order hash recorded in ExecutionLogged.',
+      },
+    ],
+    architectureTabLabel: 'Trust Boundaries',
+    architectureSectionKicker: '03 / THREE TRUST BOUNDARIES + ONE GATE',
+    architectureSectionTitle: 'The LLM can only propose. The chain decides.',
+    architectureSectionSubtitle:
+      'The model can only propose a rule tree, the harness can only propose an intent, and only the Guardrail Vault can place an order. Synth sits between the harness and the vault as a second opinion on every entry.',
+    archCol1Label: 'WHAT IT ENFORCES',
+    archCol2Label: 'WITHOUT IT',
+    architectureLayers: [
+      {
+        layer: '01',
+        name: 'Compile Once',
+        stack: 'Next.js /api/compile · Claude (Gemini fallback) · JSON-schema output · EIP-712',
+        threatEliminated: 'Turns a thesis, an X post or a URL into a rule tree. Values not grounded in the text become **operator defaults (yellow)**, values above presets are **clamped (red)**, and unknown keys fail. The canonical JSON is hashed with keccak256 and the operator signs that hash.',
+        failureModeIfDropped: 'The model reads every new post on every tick, so **one injected instruction** can change what the agent does.',
+      },
+      {
+        layer: '02',
+        name: 'Deterministic Harness',
+        stack: 'Rust zhi-core + zhi-cli · alloy 2 · 18-decimal fixed point',
+        threatEliminated: 'Samples the same oracle precompile the vault checks, builds candles locally and evaluates the frozen tree. Every tick is logged with its inputs, and `zhi replay` must reproduce **each intent hash bit for bit**.',
+        failureModeIfDropped: 'There is no way to prove a trade came from the rules the operator signed rather than from a later change.',
+      },
+      {
+        layer: '03',
+        name: 'Synth Gate',
+        stack: 'Bittensor Synth SN50 · direction probability · 90% band · forecast hash on-chain',
+        threatEliminated: 'An entry needs Synth’s direction probability above the tree’s threshold and its 90% band under a ceiling. If Synth is unreachable the entry fails closed as **SYNTH_UNAVAILABLE**, and the hash of the raw forecast goes on-chain with every gate skip.',
+        failureModeIfDropped: 'Entries rest on a single indicator read, with no independent forecast and no record of why a trade was or wasn’t taken.',
+      },
+      {
+        layer: '04',
+        name: 'Guardrail Vault',
+        stack: 'Solidity 0.8.24 · EIP-1167 clones · Injective 0x65 exchange + 0x67 oracle precompiles',
+        threatEliminated: 'Checks every intent against signed bounds: notional, leverage, oracle freshness, price deviation, cooldown and **daily drawdown**. A breach freezes the vault, **anyone can call poke()**, and loosening any bound waits out a 24-hour timelock.',
+        failureModeIfDropped: 'Risk limits live in the operator’s server, where a bug or a bad prompt can switch them off.',
+      },
+    ],
+    specTabLabel: 'Invariants & Economics',
+    specCountNoun: 'Rules',
+    specSectionKicker: '04 / INVARIANTS & ECONOMICS',
+    specSectionTitle: 'What the contracts prove, and how capital follows evidence.',
+    specSectionSubtitle:
+      'The left side is how reputation, fees and capital are computed. The right side is what the vault guarantees, each backed by a named test or fuzzed invariant.',
+    specLeftPanelKicker: 'SCORE, FEES & CAPITAL',
+    specRightPanelKicker: 'GUARDRAIL VAULT GUARANTEES',
+    cryptoRelations: [
+      {
+        symbol: 'Zhi Score (300–850)',
+        formula: 'S = 300 + 550 · Q · M,   Q = 0.35σ(Sharpe₉₀ − 1) + 0.25(1 − min(1, MDD₉₀/0.30)) + 0.15 WR + 0.15 CA + 0.10 RR',
+        description: 'M = min(1, days/90) · min(1, closedTrades/200). CA is contract adherence and RR is repayment, which only counts once an agent has borrowed. All fixed point, so anyone recomputing during the 72-hour challenge window gets the same score.',
+      },
+      {
+        symbol: 'Fee recipient',
+        formula: 'feeRecipient := VaultOps.injAddress(vault)   (BIP-173 bech32, computed on-chain)',
+        description: 'Every order names the vault’s own inj1… address as fee recipient, so Injective’s 40% fee share flows back to the vault. Because the factory derives it on-chain, an operator can’t route it elsewhere.',
+      },
+      {
+        symbol: 'AllocatorVault (ERC-4626)',
+        formula: 'fee := 20% · profit above high-water mark   (15% operator · 5% protocol), once per epoch',
+        description: 'Liquidity providers allocate to agents by score. The performance fee is only charged on new highs, and was fuzzed over 30 simulated epochs.',
+      },
+      {
+        symbol: 'CreditPool',
+        formula: 'd · (1 + k) ≤ 0.5',
+        description: 'Leaves a 2× buffer for price gaps, so nothing is lent unsecured. The operator must be the vault’s sole equity holder while borrowing, so first loss is unambiguous. Fuzzed: no LP loss when the gap loss stays under 0.5F.',
+      },
+    ],
+    circuitConstraints: [
+      {
+        id: 'V1 · No breached vault stays open',
+        expression: 'invariant: equity < epochStart · (1 − maxDailyDd) ⇒ frozen',
+        purpose: 'Fuzzed at 128 runs × 8,192 calls. A vault past its daily drawdown is never left unfrozen.',
+      },
+      {
+        id: 'V2 · No out-of-bounds order',
+        expression: 'invariant: every placed order ⊆ signed Bounds',
+        purpose: 'No sequence of intents and pokes gets an order past notional, leverage or price limits.',
+      },
+      {
+        id: 'V3 · A loss across midnight still counts',
+        expression: 'drawdown checked against the old baseline before the epoch rolls',
+        purpose: 'A loss spanning midnight can’t be forgiven by the roll itself (test_epochRoll_doesNotForgiveBreach).',
+      },
+      {
+        id: 'V4 · Fail closed on equity',
+        expression: 'any of bank, subaccount, positions, oracle unreadable ⇒ EQUITY_UNREADABLE',
+        purpose: 'Entries skip when equity can’t be computed. Exits are still allowed.',
+      },
+      {
+        id: 'V5 · Exits never wait for an oracle',
+        expression: 'reduceOnly ⇒ skip freshness check, keep worst-price cap',
+        purpose: 'A position can always be closed, even when an iAsset market is off-hours.',
+      },
+      {
+        id: 'V6 · Tighten now, loosen later',
+        expression: 'loosen bounds | add market | unfreeze ⇒ 24h timelock',
+        purpose: 'Tightening is instant. The harness key can only call executeIntent and logGateSkip.',
+      },
+    ],
+    lifecycleSectionKicker: '05 / FROM A POST TO ON-CHAIN EVIDENCE',
+    lifecycleSectionTitle: 'Twelve steps from a sentence to a score.',
+    lifecyclePhases: [
+      {
+        phase: 'PHASE I · COMPILE, SIGN, DEPLOY',
+        title: 'A plain-language thesis becomes a signed rule tree and a vault with an on-chain identity.',
+        steps: [
+          {
+            step: '01',
+            actor: 'Operator',
+            action: 'Describe the strategy',
+            detail: 'Text, a real X post or a URL. URLs are fetched server-side with private-address blocking on every redirect hop.',
+          },
+          {
+            step: '02',
+            actor: 'Compiler',
+            action: 'Rule tree with provenance',
+            detail: 'Each value is marked green (from the text), yellow (operator default) or red (clamped to a preset).',
+          },
+          {
+            step: '03',
+            actor: 'Operator wallet',
+            action: 'EIP-712 sign-off',
+            detail: 'The operator signs the keccak256 hash of the canonical rule tree. Rust, TypeScript and Python all produce the same hash.',
+          },
+          {
+            step: '04',
+            actor: 'ZhiFactory',
+            action: 'Vault + ERC-8004 identity',
+            detail: 'Clones a Guardrail Vault, mints the agent’s ERC-8004 identity with the vault’s own inj1… address as fee recipient, and transfers the NFT to the operator.',
+          },
+          {
+            step: '05',
+            actor: 'Operator',
+            action: 'Fund first-loss capital',
+            detail: 'Deposits USDC into the vault, which trades from its own Injective subaccount.',
+          },
+        ],
+      },
+      {
+        phase: 'PHASE II · EVALUATE, GATE, EXECUTE',
+        title: 'The harness proposes, Synth checks, the vault decides.',
+        steps: [
+          {
+            step: '06',
+            actor: 'Rust harness',
+            action: 'Evaluate the frozen tree',
+            detail: 'Samples the 0x67 oracle and the orderbook, evaluates the tree in fixed point, and logs the tick with an input digest.',
+          },
+          {
+            step: '07',
+            actor: 'Bittensor Synth (SN50)',
+            action: 'Gate every entry',
+            detail: 'If direction or regime disagrees, the harness calls logGateSkip with the forecast hash, so gate skips are on-chain too.',
+          },
+          {
+            step: '08',
+            actor: 'Guardrail Vault',
+            action: 'executeIntent',
+            detail: 'Checks the intent against signed bounds, then places the order through the 0x65 exchange precompile, or emits TradeSkipped with the reason.',
+          },
+          {
+            step: '09',
+            actor: 'Anyone',
+            action: 'poke()',
+            detail: 'A permissionless circuit breaker. A stranger can freeze a vault that is past its drawdown, even with the harness offline.',
+          },
+        ],
+      },
+      {
+        phase: 'PHASE III · EVIDENCE TO CAPITAL',
+        title: 'Fills and skips become reputation, and reputation unlocks capital.',
+        steps: [
+          {
+            step: '10',
+            actor: 'ZhiAttestor',
+            action: 'Post daily evidence',
+            detail: '`zhi attest --post` writes the epoch report to ERC-8004 reputation as four giveFeedback calls.',
+          },
+          {
+            step: '11',
+            actor: 'Challenge window',
+            action: '72 hours to dispute',
+            detail: 'One score waits out its window at a time, so daily posts can’t keep restarting it.',
+          },
+          {
+            step: '12',
+            actor: 'AllocatorVault · CreditPool',
+            action: 'Capital by score',
+            detail: 'LPs allocate through an ERC-4626 vault, and agents with a track record can borrow against their own equity.',
+          },
+        ],
+      },
+    ],
+    decisionsSectionKicker: '06 / DESIGN DECISIONS',
+    decisionsSectionTitle: 'The choices that make the guarantees hold.',
+    engineeringDecisions: [
+      {
+        index: '01',
+        title: 'Compile once, never per tick',
+        rationale:
+          'The LLM runs **once**, when the operator writes the strategy, and its output is a signed hash, not a live decision. A malicious post produces a bounded tree at worst, and a forged 20× intent is rejected on-chain as **LEVERAGE** (`test_skip_LEVERAGE`).',
+      },
+      {
+        index: '02',
+        title: 'One hash in three languages',
+        rationale:
+          'The rule tree hash is identical in **Rust, TypeScript and Python**, and matches `cast keccak` (`0xd3cde509…83081f`). The intent hash from Rust’s `abi_encode` matches the Solidity encoder. The hash the operator signs is the hash the vault checks.',
+      },
+      {
+        index: '03',
+        title: 'Fail closed at every boundary',
+        rationale:
+          'No Synth key or no response means **SYNTH_UNAVAILABLE**. Unreadable equity means no entries. Foundry’s EVM doesn’t implement Injective precompiles, so tests use stateful mocks at `0x65`/`0x67`, and a live-fork test confirms the vault **fails closed** when they are absent.',
+      },
+      {
+        index: '04',
+        title: 'Clones plus a linked library to fit EIP-170',
+        rationale:
+          'Vaults are **EIP-1167 clones**, and order construction lives in an externally linked library, which keeps GuardrailVault at **24,201 of 24,576 bytes**.',
+      },
+      {
+        index: '05',
+        title: 'The fee address is derived, not configured',
+        rationale:
+          '`VaultOps.injAddress` encodes the vault’s address as bech32 on-chain, tested against Injective’s documented vector. The 40% fee share always lands in the vault, and the ERC-8004 identity records the same address.',
+      },
+      {
+        index: '06',
+        title: 'Say what is not verified',
+        rationale:
+          'Zhi is **testnet software and unaudited**. The README lists what still needs funded keys or API keys: Synth-gated live runs, and the LLM compile call against a live key. The first live order used an ungated demo rule tree, and its take-profit and stop-loss triggers were logged but not placed.',
+      },
+    ],
+    loopVideoUrl: '/videos/zhi-product-loop.mp4',
+    loopVideoCaption: 'Zhi · hero, how it works, playground, launch, evidence',
+    loopVideoLabel: 'PRODUCT WALKTHROUGH · 41S MUTED LOOP',
+    galleryNavLabel: '03 Product Film & Gallery',
+    gallerySectionKicker: '03 / THE PRODUCT',
+    gallerySectionTitle: 'Try to break',
+    gallerySectionTitleEm: 'the vault.',
+    gallerySectionSubtitle:
+      'Screens from the live app on Injective testnet. The playground runs the vault’s checks in the same order as the contract, using the live demo agent’s limits.',
+    galleryArchiveLabel: 'LIVE APP · 07 SCREENS FROM ZHIFI.VERCEL.APP',
+    galleryImages: [
+      {
+        src: '/images/work/zhi/hero.webp',
+        title: 'Trading agents, bound by the chain',
+        caption: 'Describe a strategy in plain words. Live strip: BTC from oracle 0x67, latest Injective block, agents deployed and out-of-bounds orders.',
+        tag: 'HOME',
+      },
+      {
+        src: '/images/work/zhi/playground.webp',
+        title: 'Try to break the vault',
+        caption: 'A prompt-injected 20× intent is stopped at “Leverage ≤ 3×” and recorded as TradeSkipped(LEVERAGE). Nothing reverts.',
+        tag: 'PLAYGROUND',
+      },
+      {
+        src: '/images/work/zhi/terminal.webp',
+        title: 'Describe it. Review it. Sign it.',
+        caption: 'The terminal: write a thesis, review the rule tree with its provenance colors, then sign and deploy the vault.',
+        tag: 'TERMINAL',
+      },
+      {
+        src: '/images/work/zhi/leaderboard.webp',
+        title: 'Top agents, proven on-chain',
+        caption: 'Every number comes from vault state and events on Injective. Zhi Scores count after the 72-hour challenge window.',
+        tag: 'LEADERBOARD',
+      },
+      {
+        src: '/images/work/zhi/agent.webp',
+        title: 'Agent #72',
+        caption: 'Equity, daily drawdown, intents executed, contract adherence and Zhi Score, with a poke() button any wallet can press.',
+        tag: 'AGENT',
+      },
+      {
+        src: '/images/work/zhi/markets.webp',
+        title: 'Markets',
+        caption: 'Injective charts and the on-chain orderbook. Zhi doesn’t place one-off orders: you set the rules and your agent trades inside them.',
+        tag: 'MARKETS',
+      },
+      {
+        src: '/images/work/zhi/docs.webp',
+        title: 'How it works',
+        caption: 'Three trust boundaries, the harness commands, and the exact checks the vault runs.',
+        tag: 'DOCS',
+      },
+    ],
+  },
+  {
     slug: 'civitas',
     ogImage: '/images/og/civitas.jpg',
-    number: '02',
+    number: '03',
     label: 'CASE STUDY',
     title: 'Civitas',
     body: 'Four-layer confidential payroll on Solana.',
@@ -944,7 +1304,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'chainpot',
     ogImage: '/images/og/chainpot.jpg',
-    number: '03',
+    number: '04',
     label: 'CASE STUDY',
     title: 'ChainPot',
     body: 'Formally verified communal savings & credit protocol.',
@@ -1195,7 +1555,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'divergence-router',
     ogImage: '/images/og/divergence-router.jpg',
-    number: '04',
+    number: '05',
     label: 'CASE STUDY',
     title: 'Divergence Router',
     body: 'Human-centric divergence detection & atomic multi-leg execution on Somnia.',
@@ -1436,7 +1796,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'core-nexus',
     ogImage: '/images/og/core-nexus.jpg',
-    number: '05',
+    number: '06',
     label: 'ECOSYSTEM & HACKATHON',
     title: 'Core Nexus',
     body: "Central India's biggest 36-hour Web3 hackathon & builder bootcamp at Jagran Lakecity University, Bhopal, activating 250+ on-campus builders and 150+ shipped onchain projects.",
