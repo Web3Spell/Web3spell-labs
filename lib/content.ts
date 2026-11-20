@@ -93,8 +93,15 @@ export interface CaseStudy {
     title: string
     rationale: string
   }[]
+  extraLinks?: { label: string; url: string }[]
   loopVideoUrl?: string
   loopVideoCaption?: string
+  galleryNavLabel?: string
+  gallerySectionKicker?: string
+  gallerySectionTitle?: string
+  gallerySectionTitleEm?: string
+  gallerySectionSubtitle?: string
+  galleryArchiveLabel?: string
   galleryImages?: {
     src: string
     title: string

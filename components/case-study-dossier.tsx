@@ -233,6 +233,18 @@ export function CaseStudyDossier({
                   <ArrowUpRight size={15} />
                 </a>
               )}
+              {item.extraLinks?.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="case-ext-link"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight size={15} />
+                </a>
+              ))}
               {item.githubUrl && (
                 <a
                   href={item.githubUrl}
@@ -286,7 +298,7 @@ export function CaseStudyDossier({
                 className={activeSection === 'field-production' ? 'is-active' : ''}
                 onClick={() => handleNavJump('field-production')}
               >
-                03 Field Reel &amp; Gallery
+                {item.galleryNavLabel ?? '03 Field Reel & Gallery'}
               </button>
             )}
             {availableTabs.length > 0 && (
@@ -431,13 +443,17 @@ export function CaseStudyDossier({
           <div className="case-container">
             <div className="case-section-head-grid">
               <div>
-                <span className="section-kicker">03 / ON-GROUND FILM &amp; FIELD ARCHIVE</span>
+                <span className="section-kicker">
+                  {item.gallerySectionKicker ?? '03 / ON-GROUND FILM & FIELD ARCHIVE'}
+                </span>
                 <h2 className="case-display-h2">
-                  Inside the <em>36-hour war room.</em>
+                  {item.gallerySectionTitle ?? 'Inside the'}{' '}
+                  <em>{item.gallerySectionTitleEm ?? '36-hour war room.'}</em>
                 </h2>
               </div>
               <p className="case-prose-capped">
-                Continuous landscape reel and documentary photography from Jagran Lakecity University (JLU), Bhopal, capturing the mainstage keynotes, 250+ builders in the auditorium, and campus-wide execution.
+                {item.gallerySectionSubtitle ??
+                  'Continuous landscape reel and documentary photography from Jagran Lakecity University (JLU), Bhopal, capturing the mainstage keynotes, 250+ builders in the auditorium, and campus-wide execution.'}
               </p>
             </div>
 
@@ -518,11 +534,14 @@ export function CaseStudyDossier({
               <div className="case-field-gallery">
                 <div className="case-field-gallery-head">
                   <span className="section-kicker">
-                    DOCUMENTARY ARCHIVE · 0{item.galleryImages.length} VERIFIED FRAMES FROM JLU BHOPAL
+                    {item.galleryArchiveLabel ??
+                      `DOCUMENTARY ARCHIVE · 0${item.galleryImages.length} VERIFIED FRAMES FROM JLU BHOPAL`}
                   </span>
-                  <span className="case-diagram-hint">
-                    Click any frame to spotlight in the landscape stage above
-                  </span>
+                  {item.loopVideoUrl && (
+                    <span className="case-diagram-hint">
+                      Click any frame to spotlight in the landscape stage above
+                    </span>
+                  )}
                 </div>
 
                 <div className="case-field-gallery-grid">
