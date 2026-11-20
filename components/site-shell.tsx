@@ -206,7 +206,7 @@ const navMenus: Record<
         items: [
           {
             title: 'Full Archive',
-            tag: '15 shipped systems',
+            tag: '16 shipped systems',
             href: '/portfolio',
             icon: FolderGit2,
           },
@@ -638,7 +638,7 @@ export function SiteFooter() {
           <span className="section-kicker">SITEMAP</span>
           <Link href="/services">Services</Link>
           <Link href="/work">Case Studies</Link>
-          <Link href="/portfolio">Build Archive (15)</Link>
+          <Link href="/portfolio">Build Archive (16)</Link>
           <Link href="/spellcast">SpellCast</Link>
           <Link href="/lab">The Lab</Link>
           <Link href="/insights">Insights</Link>

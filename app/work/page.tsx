@@ -15,9 +15,9 @@ export default function WorkPage() {
       <section className="work-index-hero">
         <div className="case-container">
           <div className="work-index-hero-top">
-            <span className="section-kicker">SELECTED WORK · 04 FLAGSHIP CASE STUDIES</span>
+            <span className="section-kicker">SELECTED WORK · 05 FLAGSHIP CASE STUDIES</span>
             <Link href="/portfolio" className="work-index-archive-pill">
-              <span>Explore all 15 shipped builds</span>
+              <span>Explore all 16 shipped builds</span>
               <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -131,7 +131,7 @@ export default function WorkPage() {
       <section className="work-archive-callout">
         <div className="case-container work-archive-callout-inner">
           <div className="work-archive-callout-head">
-            <span className="section-kicker">COMPLETE ENGINEERING INDEX · 15 SYSTEMS</span>
+            <span className="section-kicker">COMPLETE ENGINEERING INDEX · 16 SYSTEMS</span>
             <h2 className="case-display-h2">
               Explore the full
               <br />
@@ -140,11 +140,11 @@ export default function WorkPage() {
           </div>
           <div className="work-archive-callout-copy">
             <p>
-              Beyond these four flagship dossiers, our engineering archive indexes all 15 shipped dApps, smart contract suites, and developer tools across Solana, Base, Somnia, Rootstock, and EVM Layer 2s.
+              Beyond these five flagship dossiers, our engineering archive indexes all 16 shipped dApps, smart contract suites, and developer tools across Solana, Base, Bittensor, Somnia, Rootstock, and EVM Layer 2s.
             </p>
             <div className="work-archive-callout-actions">
               <Link className="solid-cta" href="/portfolio">
-                <span>Open Build Archive (15)</span>
+                <span>Open Build Archive (16)</span>
                 <ArrowUpRight size={17} />
               </Link>
               <Link className="case-plain-archive-link" href="/contact">
