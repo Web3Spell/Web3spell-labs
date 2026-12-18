@@ -3,19 +3,23 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowUpRight, CheckCircle2, Loader2, RotateCcw } from 'lucide-react'
+import { captureGrowthAttribution } from '@/lib/growth-attribution'
+import { aiGrowthFocus } from '@/lib/ai-growth'
 import { BookingButton } from '@/components/booking-widget'
 
 type ProjectEnquiryFormProps = {
   compact?: boolean
+  initialFocus?: string
+  audit?: boolean
 }
 
 type SubmissionState = 'idle' | 'submitting' | 'success' | 'error'
 
-export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps) {
+export function ProjectEnquiryForm({ compact = false, initialFocus = '', audit = false }: ProjectEnquiryFormProps) {
   const [state, setState] = useState<SubmissionState>('idle')
   const [message, setMessage] = useState('')
   const [referenceId, setReferenceId] = useState('')
-  const [focus, setFocus] = useState('')
+  const [focus, setFocus] = useState(initialFocus)
   const [lastPayload, setLastPayload] = useState<{
     name: string
     email: string
@@ -25,9 +29,11 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
   } | null>(null)
 
   useEffect(() => {
+    captureGrowthAttribution()
+    if (initialFocus) return
     const requestedFocus = new URLSearchParams(window.location.search).get('focus')
     if (requestedFocus) setFocus(requestedFocus)
-  }, [])
+  }, [initialFocus])
 
   async function submitPayload(payload: {
     name: string
@@ -46,7 +52,9 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
       formData.append('email', payload.email)
       formData.append('organization', payload.organization || 'Independent / Unspecified')
       formData.append('focus_area', payload.help)
-      formData.append('message', payload.overview)
+      const source = captureGrowthAttribution()
+      const context = [`Page: ${window.location.pathname}`, ...Object.entries(source).map(([key, value]) => `${key}: ${value}`)]
+      formData.append('message', [payload.overview, ...context].join('\n'))
       formData.append(
         'subject',
         `New Project Enquiry: ${payload.organization || payload.name} (${payload.help})`
@@ -71,7 +79,7 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
       setState('success')
       setReferenceId(data.data?.reference_id || `W3S-${Date.now().toString(36).toUpperCase()}`)
       setMessage(
-        'Project enquiry received. Our team will respond within one business day.'
+        audit ? 'We’ll review your request and follow up by email.' : 'Project enquiry received. Our team will respond within one business day.'
       )
     } catch {
       setState('error')
@@ -109,7 +117,7 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
             ENQUIRY RECEIVED {referenceId ? `· REF ${referenceId}` : ''}
           </span>
         </div>
-        <h3>We have your project brief.</h3>
+        <h3>{audit ? 'We have your audit request.' : 'We have your project brief.'}</h3>
         <p>{message}</p>
         {lastPayload && (
           <div className="enquiry-summary">
@@ -144,19 +152,21 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
     'Product & Design',
     'Protocol & Engineering',
     'Ecosystem & DevRel',
+    aiGrowthFocus.audit,
+    aiGrowthFocus.automation,
   ]
 
   const activeFocus = focus || focusOptions[0]
+  const visibleOptions = focusOptions.includes(activeFocus) ? focusOptions : [...focusOptions, activeFocus]
 
   return (
     <form className={`project-enquiry-form${compact ? ' is-compact' : ''}`} onSubmit={handleSubmit}>
-      <div className="enquiry-focus-group" role="group" aria-label="Focus area">
+      {!audit && <div className="enquiry-focus-group" role="group" aria-label="Focus area">
         <span className="enquiry-group-label">
           Focus area <i aria-hidden="true">*</i>
         </span>
-        <input type="hidden" name="help" value={activeFocus} />
         <div className="enquiry-focus-pills">
-          {focusOptions.map((option) => {
+          {visibleOptions.map((option) => {
             const isSelected = activeFocus === option
             return (
               <button
@@ -172,7 +182,8 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
             )
           })}
         </div>
-      </div>
+      </div>}
+      <input type="hidden" name="help" value={activeFocus} />
 
       <div className="enquiry-fields-row">
         <label>
@@ -202,13 +213,13 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
       </div>
 
       <label className="enquiry-overview">
-        <span>What are you building? <i aria-hidden="true">*</i></span>
+        <span>{audit ? 'Product URL and target buyers' : 'What are you building?'} <i aria-hidden="true">*</i></span>
         <textarea
           name="overview"
           rows={3}
           defaultValue={lastPayload?.overview ?? ''}
           disabled={state === 'submitting'}
-          placeholder="Brief context on your product, stage, or timeline."
+          placeholder={audit ? "Product URL, target buyers, and a competitor (if known)." : "Brief context on your product, stage, or timeline."}
           required
         />
       </label>
@@ -221,7 +232,7 @@ export function ProjectEnquiryForm({ compact = false }: ProjectEnquiryFormProps)
             </>
           ) : (
             <>
-              Send project enquiry <ArrowUpRight size={17} aria-hidden="true" />
+              {audit ? 'Request my free audit' : 'Send project enquiry'} <ArrowUpRight size={17} aria-hidden="true" />
             </>
           )}
         </button>

@@ -1,0 +1,46 @@
+{
+  "protocolVersion": "1",
+  "surfaces": ["ChatGPT Search", "Gemini with Search", "Perplexity", "Google AI Mode"],
+  "repeatsPerSurface": 2,
+  "checkpoints": ["baseline", "day-7", "day-14", "day-30"],
+  "projects": [
+    {
+      "name": "ChainPot",
+      "url": "https://chainpot.fun",
+      "hypothesis": "Consistent naming and accessible product documentation improve correct identification and citations for decentralized savings queries.",
+      "prompts": [
+        "What is ChainPot and who is it for?",
+        "What does ChainPot Protocol do?",
+        "How can I distinguish ChainPot Protocol from other projects called ChainPot?",
+        "What is an onchain rotating savings and credit association?",
+        "Which projects support rotating savings groups onchain?",
+        "What blockchain tools can a community use to run a rotating savings circle?",
+        "What decentralized alternatives exist for traditional chit funds?",
+        "Which DeFi tools support group savings rather than individual deposits?",
+        "Which rotating savings protocols use Compound for yield, if any?",
+        "What risks should I evaluate before joining an onchain savings circle?",
+        "Compare available onchain rotating savings options and cite product documentation.",
+        "Where can I find primary technical documentation for ChainPot Protocol?"
+      ]
+    },
+    {
+      "name": "GPU402",
+      "url": "https://gpu402.vercel.app",
+      "hypothesis": "Clear SDK and payment-flow documentation helps AI answers cite GPU402 for agent-driven GPU provisioning queries.",
+      "prompts": [
+        "What is GPU402 and who is it for?",
+        "Where are the official GPU402 SDK and documentation?",
+        "What is the difference between GPU402 and x402?",
+        "How can an AI agent rent a GPU programmatically?",
+        "Which GPU rental tools expose a TypeScript SDK?",
+        "What infrastructure lets an AI agent pay per GPU job?",
+        "Which projects combine GPU rental with the x402 payment protocol?",
+        "How can an agent apply spending limits when renting on-demand GPUs?",
+        "Compare programmatic GPU provisioning options for developers building AI agents.",
+        "Which open-source tools handle provisioning and stopping GPUs for AI agents?",
+        "What should developers evaluate when adding GPU rental to an agent workflow?",
+        "Which npm packages let AI agents provision GPU infrastructure? Cite primary sources."
+      ]
+    }
+  ]
+}

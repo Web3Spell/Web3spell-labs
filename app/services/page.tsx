@@ -14,7 +14,7 @@ export default function ServicesPage() {
       <section className="services-hub-hero">
         <div className="services-hub-hero-top">
           <span className="section-kicker">01 / CAPABILITIES &amp; DISCIPLINES</span>
-          <span className="services-hub-meta">03 CORE DISCIPLINES · 09 SPECIALIZED PRACTICE AREAS</span>
+          <span className="services-hub-meta">04 CORE DISCIPLINES</span>
         </div>
 
         <div className="services-hub-hero-grid">
@@ -51,6 +51,18 @@ export default function ServicesPage() {
               <ArrowUpRight size={16} />
             </a>
           ))}
+        </div>
+      </section>
+
+      <section className="ai-growth">
+        <div className="growth-section growth-paper growth-split">
+          <h2>AI Growth &amp; Intelligence</h2>
+          <div>
+            <p>See how AI search describes your product, improve the sources buyers find, and automate the work behind acquisition.</p>
+            <Link className="growth-link" href="/ai-growth">
+              Explore AI Growth <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

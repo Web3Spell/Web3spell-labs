@@ -23,6 +23,7 @@ import { TreatedImage } from '@/components/treated-image'
 import { BookingButton } from '@/components/booking-widget'
 import { ProgramDrawer, type ProgramDetail } from '@/components/program-drawer'
 import { InteractiveCard } from '@/components/interactive-card'
+import { growthServices } from '@/lib/ai-growth'
 import { ProjectArtwork } from '@/components/project-artwork'
 
 const programs: ProgramDetail[] = [
@@ -115,6 +116,15 @@ const services = [
       ['Ecosystem representation', 'Keynotes, technical workshops, and live coding clinics by practicing engineers.', '/services/devrel-gtm'],
       ['Founder & builder media', 'Long-form technical deep dives and ecosystem storytelling via SpellCast.', '/services/ecosystem-devrel'],
     ] as const,
+  },
+  {
+    number: '04',
+    eyebrow: 'AI GROWTH / INTELLIGENCE',
+    title: 'Help buyers find you.',
+    description: 'Measure how AI search describes your product, then improve discovery and automate the work behind acquisition.',
+    tone: 'service-lime',
+    href: '/ai-growth',
+    offerings: growthServices.map((service) => [service.name, service.description, `/services/${service.slug}`] as const),
   },
 ]
 
@@ -329,7 +339,7 @@ export default function Page() {
 
       <section className="hero" id="top">
         <div className="eyebrow">
-          <span className="eyebrow-dot" /> Product engineering · Onchain systems · Developer ecosystems
+          <span className="eyebrow-dot" /> Product engineering · Onchain systems · AI growth
         </div>
         <div className="hero-grid">
           <h1>
@@ -340,13 +350,13 @@ export default function Page() {
           <div className="hero-aside">
             <div className="hero-copy">
               <p>
-                Web3Spell Labs is an independent product engineering and developer ecosystem studio. We build across zero-knowledge, smart contract systems, and onchain products.
+                Web3Spell Labs is an independent product engineering and developer ecosystem studio. We build onchain products and help technology teams improve search visibility and automate growth workflows.
               </p>
               <div className="hero-actions">
                 <a className="hero-primary" href="/contact">
                   Start a project <ArrowUpRight size={16} />
                 </a>
-                <BookingButton className="hero-booking" />
+                <Link className="hero-secondary" href="/ai-growth#request-audit">Free AI visibility audit <ArrowUpRight size={16} aria-hidden="true" /></Link>
               </div>
             </div>
           </div>
@@ -376,7 +386,11 @@ export default function Page() {
               ecosystems
             </strong>
           </div>
-          <span className="proof-line" />
+          <Link className="hero-proof-growth" href="/ai-growth">
+            <span className="proof-index">04</span>
+            <strong>AI Growth &amp;<br />Intelligence</strong>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </div>
         <div className="hero-foot">
           <span>01 / 10</span>
@@ -441,7 +455,7 @@ export default function Page() {
           <h2>
             One lab.
             <br />
-            <em>Three disciplines.</em>
+            <em>Four disciplines.</em>
           </h2>
           <p>
             Strategy, craft, and systems thinking in one senior team. Choose the intervention your product needs now, or bring us in from the first question.
@@ -453,7 +467,7 @@ export default function Page() {
               <button
                 type="button"
                 aria-pressed={activeService === index}
-                className={activeService === index ? 'is-active' : ''}
+                className={`${service.number === '04' ? 'service-rail-growth ' : ''}${activeService === index ? 'is-active' : ''}`.trim()}
                 onClick={() => setActiveService(index)}
                 key={service.number}
               >

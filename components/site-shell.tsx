@@ -60,9 +60,15 @@ const navMenus: Record<
         items: [
           {
             title: 'All Services',
-            tag: 'Three studio disciplines',
+            tag: 'Four studio disciplines',
             href: '/services',
             icon: Layers,
+          },
+          {
+            title: 'AI Growth & Intelligence',
+            tag: 'AI search, automation, and acquisition',
+            href: '/ai-growth',
+            icon: Bot,
           },
           {
             title: 'Start a Project',
@@ -346,6 +352,7 @@ const navMenus: Record<
 const navMenuOrder: NavMenuKey[] = ['services', 'work', 'portfolio', 'lab']
 
 const directNavLinks = [
+  { label: 'AI Growth', href: '/ai-growth', icon: Sparkles },
   { label: 'SpellCast', href: '/spellcast', icon: Radio },
   { label: 'Insights', href: '/insights', icon: BookOpen },
 ]
@@ -516,11 +523,13 @@ export function SiteHeader() {
             const Icon = item.icon
             const isActive =
               pathname === item.href || pathname?.startsWith(`${item.href}/`)
+            const isGrowth = item.href === '/ai-growth'
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`nav-link-item ${isActive ? 'is-active' : ''}`}
+                className={`nav-link-item${isGrowth ? ' nav-link-growth' : ''}${isActive ? ' is-active' : ''}`}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 onMouseEnter={() => setActiveMenu(null)}
                 onClick={() => {
                   setOpen(false)
@@ -651,6 +660,7 @@ export function SiteFooter() {
         <div className="footer-column">
           <span className="section-kicker">SITEMAP</span>
           <Link href="/services">Services</Link>
+          <Link className="footer-growth-link" href="/ai-growth">AI Growth &amp; Intelligence <ArrowUpRight size={14} aria-hidden="true" /></Link>
           <Link href="/work">Case Studies</Link>
           <Link href="/portfolio">Build Archive (17)</Link>
           <Link href="/spellcast">SpellCast</Link>

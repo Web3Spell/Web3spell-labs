@@ -6,10 +6,12 @@ import { PageShell } from '@/components/site-shell'
 import { richServices } from '@/lib/services-data'
 import { pageMetadata } from '@/lib/seo'
 import { caseStudies } from '@/lib/content'
+import { GrowthServicePage } from '@/components/growth-service-page'
+import { growthServices } from '@/lib/ai-growth'
 import { BookingButton } from '@/components/booking-widget'
 
 export function generateStaticParams() {
-  return richServices.map((service) => ({ slug: service.slug }))
+  return [...richServices, ...growthServices].map((service) => ({ slug: service.slug }))
 }
 
 export async function generateMetadata({
@@ -19,7 +21,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const service = richServices.find((item) => item.slug === slug)
-  if (!service) return {}
+  if (!service) {
+    const growth = growthServices.find((item) => item.slug === slug)
+    return growth ? pageMetadata({
+      title: `${growth.name} | Web3Spell Labs`,
+      description: growth.description,
+      path: `/services/${growth.slug}`,
+      image: '/images/og/art/core-infra.jpg',
+    }) : {}
+  }
   return pageMetadata({
     title: `${service.title} ${service.titleAccent} | Web3Spell Labs`,
     description: service.description,
@@ -36,7 +46,11 @@ export default async function ServiceDetail({
 }) {
   const { slug } = await params
   const service = richServices.find((item) => item.slug === slug)
-  if (!service) notFound()
+  if (!service) {
+    const growth = growthServices.find((item) => item.slug === slug)
+    if (growth) return <GrowthServicePage service={growth} />
+    notFound()
+  }
 
   const parentService = service.parentSlug
     ? richServices.find((item) => item.slug === service.parentSlug)
