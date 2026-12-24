@@ -41,7 +41,7 @@ async function readReport(hash: string, signal: AbortSignal): Promise<Report> {
 
 function Source({ url }: { url: string }) {
   if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) return null
-  return <a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname.replace(/^www\./, '')}{new URL(url).pathname} ↗</a>
+  return <a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname.replace(/^www\./, '')}<span className={styles.path}>{new URL(url).pathname} ↗</span></a>
 }
 
 export default function Viewer({ example }: { example: Report }) {
@@ -221,6 +221,26 @@ function SourceBreakdown({ answers }: { answers: Report['answers'] }) {
   )
 }
 
+function PrintEvidence({ rows, names }: { rows: Row[], names: string[] }) {
+  // Keep short questions together, allowing longer answers to flow to the next sheet.
+  const groupSize = 3
+  const groups = Array.from({ length: Math.ceil(rows.length / groupSize) }, (_, i) =>
+    rows.slice(i * groupSize, (i + 1) * groupSize)
+  )
+  return groups.map((group, page) => (
+    <section key={page} className={styles.printEvidence}>
+      <div className={styles.label}>{names[0]} · Evidence</div>
+      <h2>{group[0].topic ? 'Website findings' : 'AI answers and sources'}</h2>
+      {group.map((row, index) => (
+        <div className={styles.entry} key={index}>
+          <h3><span>{page * groupSize + index + 1}</span>{row.label}</h3>
+          <Evidence row={row} names={names} />
+        </div>
+      ))}
+    </section>
+  ))
+}
+
 function Dashboard({ report, sample }: { report: Report, sample: boolean }) {
   const { topics, names, answers, pages, fixes = [] } = report
   const website = !!topics?.length
@@ -246,7 +266,7 @@ function Dashboard({ report, sample }: { report: Report, sample: boolean }) {
         <div className={styles.meta}>
           <span className={styles.label}>{sample ? 'Sample report' : 'AI Search Benchmark'}</span>
           <time>{date}</time>
-          <button onClick={() => window.print()}><Printer size={16} /> Print / PDF</button>
+          <button onClick={() => window.print()}><Printer size={16} /> Export PDF</button>
         </div>
         <h1>{names[0]}<em>.</em></h1>
         <p>{report.headline}</p>
@@ -291,8 +311,10 @@ function Dashboard({ report, sample }: { report: Report, sample: boolean }) {
         {siteRows.length > 0 && <Matrix rows={siteRows} names={names} website />}
         {aiRows.length > 0 && <Matrix rows={aiRows} names={names} website={false} />}
       </div>
-      {links.size > 0 && <SourceBreakdown answers={answers} />}
-      {recommendations.length > 0 && <section className={styles.section}>
+      {links.size > 0 && <div className={styles.online}><SourceBreakdown answers={answers} /></div>}
+      <PrintEvidence rows={siteRows} names={names} />
+      <PrintEvidence rows={aiRows} names={names} />
+      {recommendations.length > 0 && <section className={[styles.section, styles.plan].join(' ')}>
         <div className={styles.label}>GEO action plan</div>
         <h2>Recommended changes</h2>
         {recommendations.map((fix,i) => <div className={styles.fix} key={i}>
