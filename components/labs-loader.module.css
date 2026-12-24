@@ -1,0 +1,126 @@
+.stage {
+  --glow: var(--acid, #c7ff22);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100svh - 76px);
+  background: radial-gradient(ellipse at 50% 45%, #17210e 0%, transparent 50%), #090b0a;
+  color: #eef0eb;
+  position: relative;
+  isolation: isolate;
+  padding: 40px 20px;
+}
+.stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(#a6bf8040 .8px, transparent 1px) center / 20px 20px;
+  mask-image: radial-gradient(ellipse, black, transparent 75%);
+}
+.instrument {
+  width: min(76vw, 49svh, 390px);
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+}
+.dial, .scan, .atom, .orbit, .particle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.dial {
+  background: repeating-conic-gradient(#caff5359 0deg .45deg, transparent .45deg 3deg);
+  mask: radial-gradient(closest-side, transparent 95%, black 96%);
+  animation: spin 50s linear infinite reverse;
+}
+.scan {
+  inset: 8%;
+  border: 1px solid #c9ff3526;
+  background: conic-gradient(transparent 78%, #c7ff2218 99.7%, #c7ff2280 100%);
+  animation: spin 4s linear infinite;
+}
+.atom {
+  inset: 12%;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  animation: spin 24s linear infinite;
+}
+.orbit {
+  border: 1.5px solid #c7ff2299;
+  transform-style: preserve-3d;
+}
+.particle {
+  background: conic-gradient(transparent 68%, var(--glow));
+  mask: radial-gradient(closest-side, transparent 97%, black 98%);
+  animation: spin 2.3s linear infinite;
+}
+.orbit:nth-child(2) .particle { animation-delay: -1.5s; }
+.orbit:nth-child(3) .particle { animation-delay: -.8s; }
+.orbit::after {
+  content: '';
+  position: absolute;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  top: 50%;
+  left: 50%;
+  margin: -1.3cqw;
+  border-radius: 50%;
+  background: #f1ffcf;
+  box-shadow: 0 0 10px 3px #c7ff22aa;
+  animation: electron 2.3s linear infinite;
+}
+.orbit:nth-child(2)::after { animation-delay: -1.5s; }
+.orbit:nth-child(3)::after { animation-delay: -.8s; }
+.core {
+  width: 24cqw;
+  aspect-ratio: 1;
+  border-radius: 21%;
+  display: grid;
+  place-items: center;
+  font: 950 8.4cqw/1 system-ui, sans-serif;
+  letter-spacing: -.08em;
+  padding-right: .08em;
+  background: var(--glow);
+  color: #090b0a;
+  box-shadow: 0 0 48px #b9ff222b;
+  animation: spin 24s linear infinite reverse;
+}
+.caption {
+  margin: 32px 0 18px;
+  font: 600 12px/1.6 ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.caption span { color: var(--glow); animation: blink 1s steps(2) infinite; }
+.signal {
+  height: 3px;
+  width: min(240px, 75vw);
+  background: #303729;
+  overflow: hidden;
+}
+.signal::after {
+  display: block;
+  content: '';
+  height: 100%;
+  width: 35%;
+  background: var(--glow);
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+@keyframes spin { to { transform: rotateZ(360deg); } }
+@keyframes electron {
+  from { transform: rotate(0deg) translateY(-38cqw) rotate(0deg) rotateX(-68deg); }
+  to { transform: rotate(360deg) translateY(-38cqw) rotate(-360deg) rotateX(-68deg); }
+}
+@keyframes pulse { to { transform: translateX(186%); } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::after { animation: none !important; }
+  .orbit::after, .caption span { display: none; }
+  .signal::after { width: 100%; }
+}

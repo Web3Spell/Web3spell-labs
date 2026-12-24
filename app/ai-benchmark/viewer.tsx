@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import LabsLoader from '@/components/labs-loader'
 import { Fragment, useEffect, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, ChevronDown, Printer, Check, Minus, ArrowDown, ChartNoAxesColumn, PieChart } from 'lucide-react'
 import styles from './viewer.module.css'
@@ -20,12 +21,14 @@ type Report = {
   fixes?: { title: string, evidence?: string, draft?: string }[]
 }
 
-async function readReport(hash: string, signal: AbortSignal): Promise<Report> {
+async function readReport(hash: string, signal: AbortSignal, onDownload: () => void): Promise<Report> {
   const match = /^#report=([a-f0-9]{32})\.([A-Za-z0-9_-]{43})$/.exec(hash)
   if (!match) throw new Error('Invalid link')
   const response = await fetch('/benchmark-reports/' + match[1] + '.bin', { signal, cache: 'no-store' })
   if (!response.ok) throw new Error('Unavailable')
   const bytes = new Uint8Array(await response.arrayBuffer())
+  signal.throwIfAborted()
+  onDownload()
   const rawKey = atob(match[2].replaceAll('-', '+').replaceAll('_', '/') + '=')
   const key = await crypto.subtle.importKey('raw', Uint8Array.from(rawKey, c => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt'])
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, key, bytes.slice(12))
@@ -47,10 +50,14 @@ function Source({ url }: { url: string }) {
 export default function Viewer({ example }: { example: Report }) {
   const [report, setReport] = useState<Report | null>(null)
   const [failed, setFailed] = useState(false)
+  const [status, setStatus] = useState('Opening benchmark')
+  const [retry, setRetry] = useState(0)
 
   useEffect(() => {
     let request: AbortController
+    let timeout: number
     function load() {
+      window.clearTimeout(timeout)
       request?.abort()
       request = new AbortController()
       const { signal } = request
@@ -60,26 +67,36 @@ export default function Viewer({ example }: { example: Report }) {
         return
       }
       setReport(null)
-      readReport(location.hash, signal).then(data => {
+      setStatus('Fetching encrypted report')
+      timeout = window.setTimeout(() => {
+        request.abort()
+        setFailed(true)
+      }, 30000)
+      readReport(location.hash, signal, () => setStatus('Decrypting report')).then(data => {
         if (!signal.aborted) setReport(data)
       }).catch(() => {
         if (!signal.aborted) setFailed(true)
+      }).finally(() => {
+        if (!signal.aborted) window.clearTimeout(timeout)
       })
     }
     load()
     window.addEventListener('hashchange', load)
     return () => {
+      window.clearTimeout(timeout)
       request.abort()
       window.removeEventListener('hashchange', load)
     }
-  }, [example])
+  }, [example, retry])
 
-  if (!report) return (
+  if (failed) return (
     <div role="status" className={styles.message}>
-      {failed ? <>Report unavailable. Check the full link or <Link href="/contact">contact Labs</Link>.</> : 'Opening report…'}
+      <p>Report unavailable. Check the full link or <Link href="/contact">contact Labs</Link>.</p>
+      <button className="hero-primary mt-6 cursor-pointer" onClick={() => setRetry(value => value + 1)}>Try again</button>
     </div>
   )
 
+  if (!report) return <LabsLoader status={status} />
   return <Dashboard key={location.hash} report={report} sample={report === example} />
 }
 
