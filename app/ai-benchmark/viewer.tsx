@@ -94,10 +94,15 @@ function answerRow(response: Report['answers'][number], names: string[]): Row {
   // Only count the actual answer. Analyst commentary can name a missing brand.
   const [answer] = (response.answer || '').split('\n\nWeb3Spell review')
   const text = answer.replace(/https?:\/\/\S+/g, '').toLowerCase()
+  // In structured shortlists the product may itself name a different provider.
+  const selections = text.startsWith('ai selections, in answer order\n')
+    ? text.split('\n').filter(line => line.startsWith('• ')).map(line => line.slice(2).split(' — ')[0].trim())
+    : []
   const hits = names.map(name => {
     if (!text.trim()) return null
     const needle = name.toLowerCase().trim()
     if (!needle) return false
+    if (selections.length) return selections.includes(needle)
     let start = text.indexOf(needle)
     while (start >= 0) {
       const before = text[start - 1] || ''
@@ -325,7 +330,7 @@ function Dashboard({ report, sample }: { report: Report, sample: boolean }) {
         <h2>Methodology</h2>
         {methods.map((m,i) => <div key={i}><p>{m.evidence}</p><p>{m.draft}</p></div>)}
         {website && <p>Website coverage measures phrase matches across the sampled pages. It cannot establish AI recommendations or citations.</p>}
-        {aiRows.length > 0 && <p>Visibility is the share of recorded, nonempty answers that name a tracked brand. Analyst notes and URLs are excluded. Multiple brands can appear together, so percentages can add up to more than 100%.</p>}
+        {aiRows.length > 0 && <p>Visibility is the share of recorded, nonempty answers that name a tracked brand. In structured shortlists only the provider field counts. Analyst notes and URLs are excluded. Multiple brands can appear together, so percentages can add up to more than 100%.</p>}
       </section>
     </article>
   )
