@@ -52,6 +52,7 @@ export default function AiGrowthPage() {
           <div>
             <h2>Measure visibility with evidence.</h2>
             <p>We start with the questions buyers ask, record the responses and sources, then repeat the same checks after implementation.</p>
+            <Link className="growth-link" href="/ai-benchmark">View the AI Search Benchmark <ArrowUpRight size={16} aria-hidden="true" /></Link><br />
             <Link className="growth-link" href="/ai-growth/research">Read the experiment plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
           <ul className="growth-list">

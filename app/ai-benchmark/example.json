@@ -1,0 +1,133 @@
+{
+  "names": [
+    "Web3Spell Labs"
+  ],
+  "date": "2026-12-23T07:51:06+00:00",
+  "pages": [
+    6
+  ],
+  "headline": "The pages we checked mention pricing, but the example is a GPU rental rate. A buyer still needs to know what a Labs engagement costs.",
+  "topics": [
+    {
+      "topic": "Pricing",
+      "question": "What would it cost to get started?",
+      "edit": "State the billing unit, what the entry plan includes and how to request a quote. Link to the current terms.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun/work/gpux402",
+            "excerpt": "on a local anvil node with Bittensor EVM’s chain id. 15 min PREPAID GPU BLOCKS Block price is Lium’s hourly price × 0.25 × (1 + margin). A quote holds for five minutes, and paid time starts when "
+          }
+        ]
+      ]
+    },
+    {
+      "topic": "Integrations",
+      "question": "Can this work with our existing tools?",
+      "edit": "List supported tools, prerequisites and one tested setup sequence. Link to the integration guide.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun",
+            "excerpt": "protocol from foundation and mechanism spec to audited smart contracts, ZK circuits, SDK, and mainnet launch. 02 Product & protocol UX Make wallet, account, and transaction flows easier to unde"
+          }
+        ]
+      ]
+    },
+    {
+      "topic": "Deployment",
+      "question": "How do we deploy it in our environment?",
+      "edit": "Document available deployment options, who performs setup and the first acceptance test.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun/work",
+            "excerpt": "ht commands from hash to poke, and a Next.js 16 app with a compile → review → sign → deploy terminal, leaderboard, agent pages, markets and docs. On 10 Nov 2026 the demo vault, Agent #72, placed i"
+          }
+        ]
+      ]
+    },
+    {
+      "topic": "Customer evidence",
+      "question": "Who has used this in a similar environment?",
+      "edit": "Publish one approved case study with the customer’s starting point, measurement period and observed result.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun",
+            "excerpt": "W3S web3spell /labs Services + Case Studies + Build Archive + The Lab + AI Growth SpellCast Insights Start a project Book a call Book a call Start a"
+          }
+        ]
+      ]
+    },
+    {
+      "topic": "Security",
+      "question": "Which security controls can our team verify?",
+      "edit": "Link to the security page and document supported controls, scope and verification dates.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun/services",
+            "excerpt": "bn128 pairing syscalls. 18 / 18 CERTORA AUDIT REMEDIATION 100% formal verification & security finding remediation on ChainPot V4. < 380ms ATOMIC CLOB EXECUTION Dual-leg ERC-6909 relative-value routi"
+          }
+        ]
+      ]
+    },
+    {
+      "topic": "Use cases",
+      "question": "Which problems does it solve for our team?",
+      "edit": "Name one buyer, their workflow and the specific outcome the product supports.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun",
+            "excerpt": "al users. Design systems & UI tokens Multi-surface Figma + React component libraries built for high-density data. Transaction trust design Human-readable intent previews, fee sponsorship, and determi"
+          }
+        ]
+      ]
+    },
+    {
+      "topic": "Comparison",
+      "question": "When should we choose an alternative?",
+      "edit": "Compare supported approaches using the same criteria and link to a source for each difference.",
+      "evidence": [
+        []
+      ]
+    },
+    {
+      "topic": "Documentation",
+      "question": "Where can our team find setup instructions?",
+      "edit": "Link a getting-started guide from the product page. Include prerequisites and expected output.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun",
+            "excerpt": "/ SHIP Leave a system behind. Deliver production code, design systems, and technical documentation your internal team can own. Product engineering ✳ Protocol infrastructure ✳ Zero-knowledge systems ✳ Dev"
+          }
+        ]
+      ]
+    },
+    {
+      "topic": "Support",
+      "question": "What support is available after purchase?",
+      "edit": "Specify support channels, operating hours and any differences between plans.",
+      "evidence": [
+        []
+      ]
+    },
+    {
+      "topic": "Evaluation",
+      "question": "Can we test it before committing?",
+      "edit": "Explain how to request a trial or pilot, its scope and how the buyer should evaluate it.",
+      "evidence": [
+        [
+          {
+            "url": "https://labs.web3spell.fun",
+            "excerpt": "y Wallet flows, account abstraction, and transaction state architecture. Interactive prototyping High-fidelity clickable flows & live testnet sandboxes validated with real users. Design systems & UI to"
+          }
+        ]
+      ]
+    }
+  ],
+  "answers": []
+}
